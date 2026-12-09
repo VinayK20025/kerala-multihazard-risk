@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this repository and the associated publication when available."
+title: "Kerala Multi-Hazard Risk and Fusion Modelling"
+type: software
+authors:
+  - family-names: "K"
+    given-names: "Vinay"
+version: 0.1.0
+date-released: 2026-12-09
+repository-code: "https://github.com/VinayK20025/kerala-multihazard-risk"
+abstract: "Research codebase for spatial multi-hazard modelling, ensemble fusion, validation, and risk assessment in Kerala, India."
+license: MIT
