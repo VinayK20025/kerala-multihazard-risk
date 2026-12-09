@@ -1,0 +1,31 @@
+validation:
+  method: "spatial_block"
+  n_splits: 5
+  block_size_km: 25
+  random_seed: 42
+  report_fold_metrics: true
+  retain_oof_predictions: true
+  event_exclusion_required: true
+sampling:
+  positive_negative_ratio: null
+  negative_sampling_method: null
+  random_seed: 42
+probability:
+  calibration_method: null  # Choose within-training-fold calibration only.
+  calibrate_within_training_folds: true
+fusion:
+  enabled: true
+  method: "weighted_soft_voting"
+  estimator_weights: null  # Recover verified Kerala weights; do not guess.
+  compare_against_each_base_estimator: true
+  failed_estimator_policy: "fail_and_report"
+cascade:
+  enabled: true
+  interpretation: "association_or_hypothesis"
+  causal_claims_permitted: false
+  sensitivity_parameters: []
+risk:
+  hazard_weights: null
+  vulnerability_weights: null
+  include_coastal_flood_overlap_sensitivity: true
+  include_hosp_exclusion_sensitivity: true
