@@ -1,0 +1,8 @@
+# Candidate hazards. Confirm definitions, source inventories and periods before modelling.
+hazards:
+  flood: {enabled: true, label_source: null, observation_period: null, label_geometry: "polygon_or_raster", notes: "Separate flood types where source data permit."}
+  landslide: {enabled: true, label_source: null, observation_period: null, label_geometry: "point_or_polygon", notes: "Record inventory completeness and event date."}
+  drought: {enabled: true, label_source: null, observation_period: null, label_geometry: "raster_or_polygon", notes: "Specify meteorological, agricultural or hydrological drought."}
+  coastal_erosion: {enabled: true, label_source: null, observation_period: null, label_geometry: "shoreline_change", notes: "Define erosion-rate threshold and shoreline intervals."}
+  cyclone: {enabled: true, label_source: null, observation_period: null, label_geometry: "track_or_impact_footprint", notes: "A track is not itself a local impact inventory."}
+  wildfire: {enabled: true, label_source: null, observation_period: null, label_geometry: "point_or_burned_area", notes: "Distinguish active-fire detections from burned area."}
