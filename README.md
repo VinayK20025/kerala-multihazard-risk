@@ -4,7 +4,7 @@ A reproducible research codebase for multi-hazard susceptibility, event validati
 
 > Research scaffold: these files do not assert model results, hazard labels, ensemble weights, cascade relationships, or validated risk estimates. Confirm all methods against verified data and implementation.
 
-## Candidate hazards
+## Candidate Hazards
 Flood, landslide, drought, coastal erosion, cyclone, and wildfire. Confirm final operational definitions and periods against the authoritative methods before training.
 
 ## Structure
