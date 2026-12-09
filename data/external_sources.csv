@@ -1,0 +1,11 @@
+dataset_id,hazard_or_role,provider,title,observation_period,spatial_resolution,format,access_url,licence_or_access_conditions,download_date_utc,version,crs,processing_notes,status
+nrsc_flood,flood_event_inventory,NRSC/ISRO,Historical flood/inundation products,,,,https://bhuvan-app1.nrsc.gov.in/disaster/usrtasks/flood_hz/flood_hz.php,Confirm access and redistribution conditions,,,,,to_acquire
+ksdma_event_maps,multi_hazard_event_reference,Kerala SDMA,Event-specific maps,,,,https://sdma.kerala.gov.in/event-specific-maps/,Check reuse terms for each map,,,,,reference_only
+nrsc_landslide,landslide_event_inventory,NRSC/ISRO,Landslide Atlas and underlying inventory,1998-2022,To verify,GIS if available,https://www.nrsc.gov.in/nrscnew/resources_atlas_landslide.php,Confirm access to underlying GIS records,,,,,to_acquire
+india_drought_monitor,drought_indicator,India Drought Monitor,Weekly drought indicators,2021-present,To verify,Grid,https://indiadroughtmonitor.in/data-download.html,CC BY 4.0 stated unless otherwise specified; verify per product,,,,,to_acquire
+india_spei_atlas,drought_indicator,India Drought Atlas,SPEI atlas,1901-2021,0.05 degree,Grid,https://zenodo.org/records/8280551,Check record-specific licence,,,,,to_acquire
+chirps_v3,precipitation_predictor,CHC/UCSB,CHIRPS v3,1981-present,0.05 degree,GeoTIFF/NetCDF,https://www.chc.ucsb.edu/data/chirps3,Check provider terms,,,,,to_acquire
+ibtracs,cyclone_event_tracks,NOAA NCEI,IBTrACS v4r01,Historical,Track points,CSV/NetCDF/Shapefile,https://www.ncei.noaa.gov/products/international-best-track-archive,Check NOAA terms,,,,,to_acquire
+firms,wildfire_active_fire,NASA,FIRMS active fire archive,2000-present,375m VIIRS / 1km MODIS,CSV/GeoTIFF,https://firms.modaps.eosdis.nasa.gov/,Requires MAP_KEY for API,,,,,to_acquire
+mcd64a1,wildfire_burned_area,NASA LP DAAC,MODIS MCD64A1 burned area,2000-present,500m,GeoTIFF/HDF,https://lpdaac.usgs.gov/products/mcd64a1v061/,Earthdata access; check terms,,,,,to_acquire
+nccr_shoreline,coastal_erosion_inventory,NCCR,Shoreline change products,1990-2018,To verify,GIS/atlas,https://www.nccr.gov.in/,Some detailed products may be restricted; seek written permission,,,,,permission_check
