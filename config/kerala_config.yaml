@@ -1,0 +1,23 @@
+project:
+  name: "Kerala Multi-Hazard Risk and Fusion Modelling"
+  country: "India"
+  state: "Kerala"
+  crs_analysis: "EPSG:32643"  # Verify against study extent and source metadata.
+  target_grid_resolution_m: 5000
+  boundary_file: "data/raw/boundaries/kerala_state_boundary.gpkg"
+  output_root: "outputs"
+study_area:
+  # Approximate discovery bbox only; use an authoritative boundary polygon.
+  bbox_wgs84: {west: 74.85, south: 8.15, east: 77.45, north: 12.85}
+  administrative_unit: "state"
+  grid_method: "projected_regular_grid"
+temporal:
+  start_date: null
+  end_date: null
+  reference_period: null
+  timezone: "Asia/Kolkata"
+reproducibility:
+  random_seed: 42
+  spatial_cv_folds: 5
+  spatial_block_size_km: 25
+  record_environment: true
