@@ -1,0 +1,5 @@
+file,rows,dated_rows,value_column,interpretation
+cdi_20261202_kerala_points.gpkg,46,0,indicator_value,spatial snapshot only; no temporal trend
+spi_24month_kerala_points.gpkg,45,0,indicator_value,spatial snapshot only; no temporal trend
+sri_24month_kerala_points.gpkg,45,0,indicator_value,spatial snapshot only; no temporal trend
+ssmi_24month_kerala_points.gpkg,45,0,indicator_value,spatial snapshot only; no temporal trend

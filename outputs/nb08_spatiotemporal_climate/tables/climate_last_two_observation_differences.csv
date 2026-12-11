@@ -1,0 +1,18 @@
+source,variable,year_a,value_a,year_b,value_b,difference_b_minus_a,units,interpretation
+CHIRPS v3,CHIRPS v3 | annual_precipitation,2024,3487.468017578125,2025,3378.50146484375,-108.966552734375,mm/year,descriptive last-two-observation comparison
+ERA5-Land,ERA5-Land | mean_air_temperature_C,2023,25.117483139038086,2024,25.385494232177734,0.26801109313964844,degC,descriptive last-two-observation comparison
+ERA5-Land,ERA5-Land | mean_dewpoint_temperature_C,2023,21.106494903564453,2024,21.8275146484375,0.7210197448730469,degC,descriptive last-two-observation comparison
+ERA5-Land,ERA5-Land | mean_skin_temperature_C,2023,25.36313247680664,2024,25.650531768798828,0.2873992919921875,degC,descriptive last-two-observation comparison
+GPM IMERG,GPM IMERG | mean_precipitation_rate_mm_hr,2023,0.24749252200126648,2024,0.30315038561820984,0.05565786361694336,mm/hour,descriptive last-two-observation comparison
+GPM IMERG,GPM IMERG | mean_random_error_mm_hr,2023,0.02280234917998314,2024,0.027116989716887474,0.004314640536904335,mm/hour,descriptive last-two-observation comparison
+IMD,IMD | annual_precipitation_grid_mean,2024,2780.599609375,2025,2995.053466796875,214.453857421875,mm/year,descriptive last-two-observation comparison
+TerraClimate,TerraClimate | annual_actual_et_mm,2023,1236.45947265625,2024,1200.5369873046875,-35.9224853515625,mm/year,descriptive last-two-observation comparison
+TerraClimate,TerraClimate | annual_potential_et_mm,2023,1542.0345458984375,2024,1481.02197265625,-61.0125732421875,mm/year,descriptive last-two-observation comparison
+TerraClimate,TerraClimate | annual_precipitation_mm,2023,2799.921142578125,2024,3227.65087890625,427.729736328125,mm/year,descriptive last-two-observation comparison
+TerraClimate,TerraClimate | annual_water_deficit_mm,2023,305.575439453125,2024,280.4857177734375,-25.0897216796875,mm/year,descriptive last-two-observation comparison
+TerraClimate,TerraClimate | mean_pdsi,2023,0.9487626552581787,2024,2.3507509231567383,1.4019882678985596,source units; verify provider metadata,descriptive last-two-observation comparison
+TerraClimate,TerraClimate | mean_soil_water_mm,2023,271.8728942871094,2024,303.96923828125,32.096343994140625,mm (band description),descriptive last-two-observation comparison
+TerraClimate,TerraClimate | mean_tmax_C,2023,30.391117095947266,2024,30.51158332824707,0.12046623229980469,degC,descriptive last-two-observation comparison
+TerraClimate,TerraClimate | mean_tmin_C,2023,22.438833236694336,2024,22.559295654296875,0.12046241760253906,degC,descriptive last-two-observation comparison
+TerraClimate,TerraClimate | mean_vpd_kPa,2023,0.9674251675605774,2024,0.9039323329925537,-0.06349283456802368,kPa,descriptive last-two-observation comparison
+TerraClimate,TerraClimate | mean_wind_speed_ms,2023,2.121347665786743,2024,2.1311893463134766,0.009841680526733398,m/s,descriptive last-two-observation comparison

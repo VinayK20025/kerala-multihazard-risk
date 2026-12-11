@@ -1,0 +1,10 @@
+visual_or_analysis,required_annotations,publication_caution
+Annual rainfall,"Year, grid summaries, completeness, period",2020-2025 is not a climate normal
+Monthly/seasonal rainfall,"Season definition, totals and contributing years",Observed variability only
+Rainfall anomaly,Within-record monthly baseline,Not a climate-normal anomaly
+Temperature series,"Variable, units, native grid, years",Annual summaries cannot identify heatwaves
+Spatial rainfall map,"Native CRS/grid, units, valid pixels",CHIRPS 2024/2025 is a two-year comparison
+Hazard chronology,Verified dates and source confidence,Map-year labels are not event dates
+Antecedent rainfall,Event date and explicit grid match,Association is not proof of triggering
+Climate trends,"Sen slope, Kendall, n and period",Short record; no dependence/multiplicity correction
+Climate scenarios,"GCM, SSP, baseline and ensemble spread",No scenario stack currently prepared

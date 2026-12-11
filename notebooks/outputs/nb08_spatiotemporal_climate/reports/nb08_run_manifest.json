@@ -1,0 +1,20 @@
+{
+  "project_root": "D:\\Research\\kerala-mhcr-notebooks\\kerala-multihazard-risk\\notebooks",
+  "analysis_crs": "EPSG:32643",
+  "imd_daily_configured": false,
+  "climate_table_configured": false,
+  "event_table_configured": false,
+  "raster_stack_configured": false,
+  "imd_rows": 0,
+  "climate_rows": 0,
+  "event_rows": 0,
+  "limitations": [
+    "IMD daily rainfall record described as 2020-2025 is short for climate-normal inference",
+    "CHIRPS annual rainfall currently described for 2024-2025 only",
+    "TerraClimate annual summaries described for 2018-2024",
+    "Flood and landslide map-derived records do not provide a complete verified event chronology",
+    "Drought indicator metadata remains unresolved",
+    "MODIS active-fire detections are not unique fire events",
+    "Climate variability is not equivalent to climate-change attribution"
+  ]
+}

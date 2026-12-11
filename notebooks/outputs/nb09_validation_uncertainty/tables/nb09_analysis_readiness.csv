@@ -1,0 +1,12 @@
+analysis,available_evidence,status,interpretation_limit
+Flood supervised validation,"Spatial CV, fold metrics, spatial holdout",Exploratory candidate-label validation,Mapped 2018/2019 extent; background samples are not verified negatives
+Landslide supervised validation,"Spatial CV, fold metrics, spatial holdout",Exploratory candidate-label validation,Approximate GeoPDF markers; small/incomplete inventory
+"Drought, wildfire, heatwave, coastal erosion",Readiness summaries only,Not ready for equivalent supervised scoring,"No verified, dated and representative event labels"
+Sample-level metric replay,Aggregate metrics and saved upstream figures,Unavailable in NB09,Row-level score vectors are not exported
+Fold leakage audit,Aggregate fold metrics only,Cannot independently replay,Exact NB03 sample-to-fold/block mapping is not exported
+Alternative block-size sensitivity,No alternative block-size results,Unavailable,Current configured spatial design only
+Feature importance stability,No fold-wise importance table,Unavailable,No fold-wise table exported
+Temporal/event holdout and cascade validation,Map-year/spatial evidence only,Not confirmed,No complete dated parent-child event series
+Integrated risk sensitivity,"NB06 one-at-a-time, weight and fusion summaries",Relative index robustness only,No external disaster impact validation
+Spatial model disagreement,Calibrated-member score SD rasters,Partial model uncertainty surface,"Omits input, label, sampling and spatial uncertainty"
+Climate multiple testing,NB08 trend diagnostics and BH-adjusted values,Exploratory only,Short/inconsistent records; no attribution claim

@@ -1,0 +1,8 @@
+hazard_or_variable,available_product,temporal_support,permitted_use,additional_requirement
+Rainfall,IMD daily; CHIRPS annual,IMD 2020-2025 daily; CHIRPS 2024-2025 annual,Seasonal/annual description; event match only with verified date and grid key,Longer homogenised series and dated events
+Temperature,ERA5-Land and TerraClimate,Annual summaries 2018-2024,Spatial annual context and exploratory short-record trend,"Daily Tmax/Tmin, humidity and heat-event definition"
+Wildfire,MODIS active-fire summaries,Annual 2018-2024,Detection-days/pixel-days context only,Event-linked detections and burned-area time series
+Drought,CDI/SPI/SRI/SSMI point files,Dates/units unresolved,Readiness audit only,"Verified dates, units, scale and reference period"
+Flood/landslide,Map-derived extents/approximate points,Map years 2018/2019,"Spatial context, not event chronology",Independently dated event inventory and confidence
+Coastal erosion,No comparable dated shoreline series identified,Not established,No erosion-rate analysis,Repeat shorelines plus positional and tide/wave uncertainty
+Climate scenarios,No CMIP6/SSP raster stack identified,Not established,No scenario comparison,Bias-evaluated multi-model projections and baseline

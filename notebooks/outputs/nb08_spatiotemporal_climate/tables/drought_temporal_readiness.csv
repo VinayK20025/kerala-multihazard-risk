@@ -1,0 +1,5 @@
+indicator,required_metadata,current_gate
+CDI,"date/reference period, scale, units, sign convention",Not ready for trend analysis until metadata verified
+SPI,"accumulation timescale, reference climatology, date convention",Not ready for trend analysis until metadata verified
+SRI,"streamflow/runoff definition, units, timescale",Not ready for trend analysis until metadata verified
+SSMI,"soil-moisture variable, depth, units, reference period",Not ready for trend analysis until metadata verified

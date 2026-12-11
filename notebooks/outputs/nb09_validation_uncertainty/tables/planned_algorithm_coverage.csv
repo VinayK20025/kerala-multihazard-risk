@@ -1,0 +1,17 @@
+hazard,target_algorithm,present_in_pipeline_output,actual_pipeline_names,available
+flood,Random Forest,True,Logistic Regression;Random Forest;Extra Trees;SVM (RBF);XGBoost;LightGBM,True
+flood,Extra Trees,True,Logistic Regression;Random Forest;Extra Trees;SVM (RBF);XGBoost;LightGBM,True
+flood,Histogram Gradient Boosting,False,Logistic Regression;Random Forest;Extra Trees;SVM (RBF);XGBoost;LightGBM,False
+flood,XGBoost,True,Logistic Regression;Random Forest;Extra Trees;SVM (RBF);XGBoost;LightGBM,True
+flood,Gradient Boosting,False,Logistic Regression;Random Forest;Extra Trees;SVM (RBF);XGBoost;LightGBM,False
+flood,Support Vector Machine,True,Logistic Regression;Random Forest;Extra Trees;SVM (RBF);XGBoost;LightGBM,True
+flood,Multilayer Perceptron,False,Logistic Regression;Random Forest;Extra Trees;SVM (RBF);XGBoost;LightGBM,False
+flood,Decision Tree,False,Logistic Regression;Random Forest;Extra Trees;SVM (RBF);XGBoost;LightGBM,False
+landslide,Random Forest,True,Logistic Regression;Random Forest;Extra Trees;SVM (RBF);XGBoost;LightGBM,True
+landslide,Extra Trees,True,Logistic Regression;Random Forest;Extra Trees;SVM (RBF);XGBoost;LightGBM,True
+landslide,Histogram Gradient Boosting,False,Logistic Regression;Random Forest;Extra Trees;SVM (RBF);XGBoost;LightGBM,False
+landslide,XGBoost,True,Logistic Regression;Random Forest;Extra Trees;SVM (RBF);XGBoost;LightGBM,True
+landslide,Gradient Boosting,False,Logistic Regression;Random Forest;Extra Trees;SVM (RBF);XGBoost;LightGBM,False
+landslide,Support Vector Machine,True,Logistic Regression;Random Forest;Extra Trees;SVM (RBF);XGBoost;LightGBM,True
+landslide,Multilayer Perceptron,False,Logistic Regression;Random Forest;Extra Trees;SVM (RBF);XGBoost;LightGBM,False
+landslide,Decision Tree,False,Logistic Regression;Random Forest;Extra Trees;SVM (RBF);XGBoost;LightGBM,False

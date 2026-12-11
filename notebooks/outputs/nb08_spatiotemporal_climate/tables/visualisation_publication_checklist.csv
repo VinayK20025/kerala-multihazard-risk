@@ -1,0 +1,9 @@
+figure,required_annotations,publication_caution
+Monthly rainfall climatology,"Month, mean/median, spread, sample count",Only label climatology if reference period is sufficiently long
+Annual rainfall series,"Year, annual total, completeness, uncertainty",Do not plot incomplete years as complete totals
+Extreme rainfall,"Threshold, exceedance days, reference period",Short-record thresholds must be labelled within-record
+Climate trends,"Slope, tau, p-value, n, start/end year",Exploratory unless dependence and multiplicity addressed
+Hazard chronology,"Verified event dates, hazard, source/confidence",Do not infer dates from map-year labels
+Spatial temporal maps,"Same grid/mask, units, valid area",Keep native spatial support explicit
+Rainfall-event association,Antecedent windows and event-date quality,Association is not proof of triggering
+Climate scenarios,"GCM, SSP, baseline, ensemble spread",No single-model deterministic future map

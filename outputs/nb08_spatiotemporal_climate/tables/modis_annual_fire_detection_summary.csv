@@ -1,0 +1,8 @@
+year,pixels_with_detection_days,sum_detection_days_across_pixels,maximum_detection_days_in_pixel,interpretation
+2018,105,108.0,3.0,pixel detection-days; not unique fire counts
+2019,170,184.0,2.0,pixel detection-days; not unique fire counts
+2020,122,127.0,2.0,pixel detection-days; not unique fire counts
+2021,37,42.0,3.0,pixel detection-days; not unique fire counts
+2022,57,61.0,3.0,pixel detection-days; not unique fire counts
+2023,168,187.0,3.0,pixel detection-days; not unique fire counts
+2024,89,103.0,3.0,pixel detection-days; not unique fire counts

@@ -1,16 +1,96 @@
 project:
-  name: "Kerala Multi-Hazard Risk and Fusion Modelling"
+  name: "Kerala Multi-Hazard Risk Assessment and Spatial Modelling"
   country: "India"
   state: "Kerala"
-  crs_analysis: "EPSG:32643"  # Verify against study extent and source metadata.
-  target_grid_resolution_m: 5000
-  boundary_file: "data/raw/boundaries/kerala_state_boundary.gpkg"
+  analysis_crs: "EPSG:32643" # WGS 84 / UTM zone 43N, metres; verify per source before area/distance work.
+  area_crs: "EPSG:6933" # Equal-area CRS for area-weighted statistics.
+  target_grid_resolution_m: 5000 # Model grid only; native source layers remain at native resolution.
   output_root: "outputs"
 study_area:
-  # Approximate discovery bbox only; use an authoritative boundary polygon.
-  bbox_wgs84: {west: 74.85, south: 8.15, east: 77.45, north: 12.85}
+  state_boundary_file: "data/processed/base_layers/kerala_state_boundary.gpkg"
+  state_boundary_layer: "kerala_state"
+  district_boundary_file: "data/processed/base_layers/kerala_district_boundaries.gpkg"
+  district_boundary_layer: "kerala_districts"
+  source_boundary_directory: "data/raw/boundaries"
   administrative_unit: "state"
   grid_method: "projected_regular_grid"
+  boundary_provider: "geoBoundaries gbOpen India ADM1 and ADM2"
+  boundary_release: "current release; exact boundary IDs recorded in outputs/audit/boundary_validation.json"
+  boundary_year_state: 2011
+  boundary_year_districts: 2021
+paths:
+  raw: "data/raw"
+  interim: "data/interim"
+  processed: "data/processed"
+  audit: "outputs/audit"
+  figures: "outputs/figures"
+  maps: "outputs/maps"
+raster:
+  default_nodata: -9999
+  output_compression: "DEFLATE"
+  tiled: true
+  block_size: 512
+  resampling:
+    continuous: "bilinear" # Only where a documented reprojection is required.
+    categorical: "nearest"
+    population_counts: "none" # Preserve native grid/counts; use conservative remapping if a new grid is required.
+  dem:
+    native_resolution_degrees: 0.0002777777777777778
+    native_crs: "EPSG:4326"
+    nodata: -32768
+    vertical_units: "unknown"
+    source_product: "unknown; embedded metadata does not identify product"
+    preserve_native_values: true
+    terrain_derivatives_enabled: false # Enable only after product, vertical units and DEM quality are verified.
+  worldcover:
+    product: "ESA WorldCover 2021 v200"
+    native_resolution_m: 10
+    nodata: 0
+    class_codes: [10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 100]
+    resampling: "nearest"
+  population:
+    product: "WorldPop unconstrained 2024 R2024A v1"
+    variable: "estimated people per 3 arc-second grid cell"
+    native_resolution_arc_seconds: 3
+    nodata: -99999
+    density_unit: "persons_per_km2"
+  rainfall:
+    product: "CHIRPS v3 annual"
+    native_resolution_degrees: 0.05
+    units: "mm_per_year"
+    nodata_value_candidate: -9999
+    nodata_metadata_present: false
+  drought:
+    coordinate_column_order_candidate: ["latitude", "longitude", "value"]
+    coordinate_crs_candidate: "EPSG:4326"
+    preserve_as_points: true
+    observation_dates_verified: false
+    severity_thresholds: null
+vector:
+  osm:
+    source_file: "data/raw/southern-zone-261208.osm.pbf"
+    source_crs: "EPSG:4326"
+    extraction_date_candidate: "2026-12-08"
+    extraction_date_verified: false
+    output_crs: "EPSG:32643"
+    clip_to_state: true
+    road_density_resolution_m: 1000
+  soil:
+    database_file: "data/raw/HWSD2.mdb"
+    database_mirror: "data/interim/hwsd2/HWSD2.sqlite"
+    mapping_source: "data/raw/HWSD2_RASTER.zip (HWSD2.bil)"
+    mapping_variable: "HWSD2_SMU_ID"
+    mapping_join_key: "HWSD2_SMU_ID"
+    native_resolution_arc_seconds: 30
+    database_driver: "SQLite mirror cross-checked against MDBTools export"
+    component_weighting: "SHARE percent within map unit; valid components renormalized per D1 attribute"
+  hydrology:
+    source_layer: null # A GIS river/catchment layer is not in the raw inventory.
+    source_crs: null
+pdf_sources:
+  georeference_existing_geopdf: true
+  digitize_only_when: "map legend, source, event date and map scale support defensible positional accuracy"
+  preserve_event_identity: true
 temporal:
   start_date: null
   end_date: null
@@ -21,3 +101,4 @@ reproducibility:
   spatial_cv_folds: 5
   spatial_block_size_km: 25
   record_environment: true
+  write_processing_log: true

@@ -1,0 +1,11 @@
+figure_id,width_px,height_px,embedded_dpi_x,embedded_dpi_y,required_px_width_at_export_dpi
+fig01_spatial_vs_random_cv,5025,3941,599.9988,599.9988,4320
+fig02_holdout_auc_intervals,5146,2834,599.9988,599.9988,4320
+fig03_calibration_brier,5245,3358,599.9988,599.9988,4320
+fig04_risk_sensitivity,4783,2542,599.9988,599.9988,4320
+fig05_hazard_weight_sweep,4838,2309,599.9988,599.9988,4320
+fig06a_fusion_method_rank_agreement,4630,3125,599.9988,599.9988,3960
+fig06b_district_ranking_stability,5070,3766,599.9988,599.9988,4320
+fig07_imd_annual_rainfall,4722,2309,599.9988,599.9988,4320
+fig08_model_disagreement_maps,4683,3708,599.9988,599.9988,4320
+fig09_cascade_evidence_register,4942,4465,599.9988,599.9988,4320

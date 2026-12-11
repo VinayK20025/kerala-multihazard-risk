@@ -1,0 +1,8 @@
+# Maps disclose period, CRS, resolution, coverage and source limitations.
+map_crs: EPSG:32643
+figure_dpi: 180
+state_boundary: data/processed/base_layers/kerala_state_boundary.gpkg
+show_missing_coverage: true
+provisional_layers:
+  elevation: data/processed/terrain_layers/dem_kerala.tif
+  elevation_units: unverified

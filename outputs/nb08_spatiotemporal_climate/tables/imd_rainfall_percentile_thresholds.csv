@@ -1,0 +1,4 @@
+percentile,threshold_mm_day,reference_start,reference_end,n_valid_cell_days,interpretation
+90,24.419874191284187,2020-01-01,2025-12-31,109600,within-record threshold; not a long-term return level
+95,39.645299530029234,2020-01-01,2025-12-31,109600,within-record threshold; not a long-term return level
+99,79.26232170104977,2020-01-01,2025-12-31,109600,within-record threshold; not a long-term return level

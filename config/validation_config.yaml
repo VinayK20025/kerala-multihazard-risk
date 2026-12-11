@@ -1,0 +1,15 @@
+# Resolve the block size from spatial dependence before fitting models.
+random_seed: 42
+spatial_cross_validation:
+  method: blocked_spatial
+  folds: 5
+  block_size_km: null
+  block_size_note: Set from predictor and event spatial autocorrelation; justify before model fitting.
+  holdout_events_by_time: true
+  report_fold_level_metrics: true
+  report_pooled_out_of_fold_metrics: true
+  leakage_audit_required: true
+probability_calibration:
+  required_before_probability_interpretation: true
+  methods_to_compare: [sigmoid, isotonic]
+  calibration_inside_training_folds_only: true

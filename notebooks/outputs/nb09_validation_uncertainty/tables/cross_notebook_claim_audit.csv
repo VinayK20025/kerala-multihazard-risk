@@ -1,0 +1,7 @@
+notebook,claim_area,required_qualification
+NB03,Flood/landslide supervised metrics,Candidate labels and sampled background; not verified occurrence probabilities
+NB04,Hazard overlap and spatial association,Co-occurrence/association does not establish physical triggering
+NB05,Exposure and vulnerability,Exposure measures are not a complete socioeconomic vulnerability index
+NB06,Integrated risk classification,"Current HE output is hazard-exposure screening, not fully validated risk"
+NB07,Cascade pathways,Plausible pathways/associations require linked event evidence for causal claims
+NB08,Climate and temporal patterns,Short heterogeneous records do not establish climate-change attribution

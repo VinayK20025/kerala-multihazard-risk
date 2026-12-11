@@ -1,0 +1,6 @@
+indicator,observed_file_status,temporal_interpretation_gate
+CDI,Filename date is only a candidate; observation_date is empty,"No trend/severity until date, units and reference period are verified"
+SPI,"24-month label; point values present, date absent",Accumulation timescale/reference period unresolved
+SRI,"24-month label; point values present, date absent",Runoff definition/units/date unresolved
+SSMI,"24-month label; point values present, date absent",Soil-moisture variable/depth/units/date unresolved
+India drought area table,Date candidates and six unlabeled value columns,Definitions/units and Kerala applicability unresolved

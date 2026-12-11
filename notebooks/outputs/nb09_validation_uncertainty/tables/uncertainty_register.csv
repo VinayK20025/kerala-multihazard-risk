@@ -1,0 +1,10 @@
+uncertainty_source,project_expression,recommended_assessment,current_priority
+Inventory uncertainty,Incomplete flood/landslide records; approximate map markers,"Source confidence, positional uncertainty, alternative label filters",High
+Sampling uncertainty,Pseudo-absence/background selection and case-control ratio,Repeated background draws; report sampling design,High
+Spatial uncertainty,"Autocorrelation, block size, boundary/grid effects","Spatial block CV, block-size sensitivity, common masks",High
+Temporal uncertainty,Short/incomplete climate records and uncertain event dates,"Completeness, alternative time windows, verified chronology",High
+Model uncertainty,Algorithm and hyperparameter variation,"Fold distributions, algorithm comparison, ensembles",Medium/High
+Calibration uncertainty,Artificial prevalence and limited independent labels,Held-out calibration and reliability diagnostics,High
+Exposure uncertainty,"OSM completeness, modelled population, raster resolution","Coverage reporting, alternate sources, native-support checks",High
+Vulnerability uncertainty,Socioeconomic/adaptive-capacity gaps,Do not claim complete risk until indicators are available,High
+Scenario uncertainty,"Climate model, emissions pathway and downscaling spread",Multi-GCM/SSP ensembles and scenario ranges,High

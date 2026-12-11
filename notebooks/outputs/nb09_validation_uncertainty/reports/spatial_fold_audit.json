@@ -1,0 +1,7 @@
+{
+  "sample_level_assignment_available": false,
+  "reported_cv_fold_metric_rows": 60,
+  "reported_fold_count": 5,
+  "leakage_audit_status": "not independently replayable: NB03 exported fold metrics but not the sample-to-fold/block mapping",
+  "note": "The preprocessing 20 km scaffold is not the NB03 model run's 25 km sample-block assignment."
+}

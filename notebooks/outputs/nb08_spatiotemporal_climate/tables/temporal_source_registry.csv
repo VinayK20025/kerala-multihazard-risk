@@ -1,0 +1,10 @@
+source,start,end,temporal_support,units,spatial_support,analysis_unit,readiness_note
+IMD daily rainfall,2020-01-01,2025-12-31,daily,mm/day,0.25 degree,"date, grid cell",date/unit/completeness checks required
+CHIRPS annual rainfall,2024-01-01,2025-12-31,annual,mm/year,0.05 degree,"year, grid cell",two years only; not a trend record
+TerraClimate,2018-01-01,2024-12-31,annual summaries,variable-specific,about 5 km,"year, grid cell",verify variable and aggregation definitions
+ERA5-Land,,,annual summaries,variable-specific,about 11.1 km,"year, grid cell",verify time span and temperature variable
+GPM IMERG,,,summary product,variable-specific,about 11.1 km,"time, grid cell",summary is not necessarily accumulated rainfall
+MODIS active fire,,,summary product,detections / pixel-days,about 1 km,"time, grid cell",detections are not unique fire events
+Flood map-derived extents,2018,2019,event/map year,mapped extent,derived geometry,"event/map, location",map year is not independently verified event date
+Landslide GeoPDF markers,2018,2019,map year,approximate point,marker centre,"map year, location",not surveyed event coordinates
+Drought CDI/SPI/SRI/SSMI grids,,,unverified,unverified,point grid,date/coordinate unresolved,metadata and temporal reference required

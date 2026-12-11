@@ -1,0 +1,30 @@
+{
+  "project_root": "D:\\Research\\kerala-mhcr-notebooks\\kerala-multihazard-risk",
+  "analysis_crs": "EPSG:32643",
+  "raw_files_in_inventory": 75,
+  "imd_daily_path": "data\\processed\\rainfall_layers\\imd_daily_rainfall_2020_2025_kerala.parquet",
+  "imd_rows": 109600,
+  "imd_grid_cells": 50,
+  "imd_start": "2020-01-01 00:00:00",
+  "imd_end": "2025-12-31 00:00:00",
+  "climate_summary_rows": 113,
+  "climate_trend_rows": 17,
+  "event_table_configured": false,
+  "dated_event_rows": 0,
+  "map_year_evidence_rows": 4,
+  "event_rainfall_rows": 0,
+  "drought_point_files": 4,
+  "fire_annual_summary_rows": 7,
+  "climate_scenario_stack_configured": false,
+  "spatial_trend_surface_generated": false,
+  "limitations": [
+    "IMD daily rainfall 2020-2025 is short for climate-normal or long-term trend inference.",
+    "CHIRPS annual rainfall contains only 2024 and 2025; it supports spatial comparison, not trend analysis.",
+    "TerraClimate/ERA5-Land/GPM annual summaries cover 2018-2024 and require provider/version citation.",
+    "Flood and landslide map years do not provide a complete verified event chronology.",
+    "Drought dates, units, definitions and reference periods remain unresolved.",
+    "MODIS detection-days/pixel-days are not unique wildfire events.",
+    "No comparable shoreline series or CMIP6/SSP scenario stack is available.",
+    "Short-record trend diagnostics are exploratory and do not establish climate change or hazard causation."
+  ]
+}

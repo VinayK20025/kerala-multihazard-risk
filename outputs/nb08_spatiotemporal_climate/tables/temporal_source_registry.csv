@@ -1,0 +1,9 @@
+source,start,end,temporal_support,units,spatial_support,analysis_unit,readiness_note
+IMD daily rainfall,2020-01-01,2025-12-31,daily,mm/day,0.25 degree; 50 cell centers,"date, grid cell",short record; not a climate normal
+CHIRPS annual rainfall,2024,2025,annual,mm/year,native 0.05 degree grid,"year, pixel","two years; spatial comparison, not trend"
+TerraClimate,2018,2024,annual summaries,band-specific,native approximately 5 km grid,"year, pixel",embedded band descriptions; provider/version citation needed
+ERA5-Land,2018,2024,annual summaries,band-specific,native approximately 11 km grid,"year, pixel",annual means; not heatwave events
+GPM IMERG,2018,2024,annual mean-rate summary,mm/hour,native approximately 11 km grid,"year, pixel",mean rate is not accumulated annual rainfall
+MODIS active fire,2018,2024,annual summary,detection days / MW,native approximately 1 km grid,"year, pixel",not unique fire-event counts
+Flood and landslide map layers,2018,2019,map year,polygon / approximate marker,mapped features,"map year, geometry",not verified event chronology
+CDI/SPI/SRI/SSMI point files,,,unverified,unverified,point samples,date/unit unresolved,metadata gate before temporal or severity claims

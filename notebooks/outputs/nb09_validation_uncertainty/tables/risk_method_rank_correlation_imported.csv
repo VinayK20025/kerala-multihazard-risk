@@ -1,0 +1,5 @@
+,equal-weight (H+E)/2,weighted linear 0.6H+0.4E,multiplicative H x E,fuzzy gamma 0.7
+equal-weight (H+E)/2,1.0,0.99,0.991,0.978
+weighted linear 0.6H+0.4E,0.99,1.0,0.987,0.972
+multiplicative H x E,0.991,0.987,1.0,0.989
+fuzzy gamma 0.7,0.978,0.972,0.989,1.0

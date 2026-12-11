@@ -1,0 +1,5 @@
+hazard,candidate_data,temporal_support,permitted_use,additional_requirement
+Wildfire,MODIS active-fire summary,Detection days / pixel-days,Exploratory temporal context only,Event-linked MODIS/VIIRS and burned-area time series
+Heatwave,ERA5-Land / TerraClimate summaries,Annual or aggregated climate values,Not a heatwave event series,"Daily Tmax/Tmin, humidity and documented threshold-duration rule"
+Coastal erosion,Static coastal context / shoreline products if present,Snapshot or multi-epoch,No rate unless repeat comparable shorelines exist,"Consistent historical shorelines, uncertainty, waves/tides"
+Drought,CDI/SPI/SRI/SSMI point grids,Unverified,Metadata gate,"Verified dates, units, scale and reference period"

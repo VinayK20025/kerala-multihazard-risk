@@ -1,0 +1,5 @@
+map_year,evidence_type,feature_count,source_file,exact_event_date
+2018,flood_extent,1,data/processed/flood_layers/flood_extent_2018_kerala.gpkg,
+2018,landslide_markers,61,data/processed/landslide_layers/landslide_inventory_2018_kerala.gpkg,
+2019,flood_extent,1,data/processed/flood_layers/flood_extent_2019_kerala.gpkg,
+2019,landslide_markers,172,data/processed/landslide_layers/landslide_inventory_2019_kerala.gpkg,

@@ -1,0 +1,7 @@
+hazard,validation_status,current_limitation,minimum_next_evidence
+Flood,Candidate supervised model,Map-derived 2018/2019 extent; pseudo-absence limitations,"Independent dated flood inventory, gauges/impact records"
+Landslide,Candidate supervised model,Approximate GeoPDF marker locations; small incomplete inventory,"Surveyed event inventory with dates, type and positional accuracy"
+Drought,Not ready for supervised validation,CDI/SPI/SRI/SSMI metadata unresolved,Verified indicator definitions and dated drought impacts
+Wildfire,Not ready for supervised validation,Active-fire detections are not a complete event inventory,"Event-linked fire perimeters, dates, confidence and burned area"
+Heatwave,Not ready for supervised validation,Climate summaries are not event labels,Daily observations and documented threshold-duration event definition
+Coastal erosion,Not ready for supervised validation,No complete consistent shoreline-change event series,Repeat shoreline positions and uncertainty estimates

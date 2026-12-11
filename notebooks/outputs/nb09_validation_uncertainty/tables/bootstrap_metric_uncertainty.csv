@@ -1,0 +1,11 @@
+model,lower_95,upper_95,hazard,estimate,n,prevalence,metric,bootstrap_replicates_requested,resampling_unit,uncertainty_source
+Random Forest (calibrated),0.9956751697614437,0.9988947334790781,flood,0.9974526492890925,1690,0.6147928994082841,ROC-AUC,500,individual held-out sample rows; not spatial blocks,NB03 test_auc_bootstrap_ci.csv
+XGBoost (calibrated),0.9949803901252868,0.9985963136989503,flood,0.9970327725613516,1690,0.6147928994082841,ROC-AUC,500,individual held-out sample rows; not spatial blocks,NB03 test_auc_bootstrap_ci.csv
+LightGBM (calibrated),0.9960114901048374,0.9991697166952337,flood,0.9976921564366067,1690,0.6147928994082841,ROC-AUC,500,individual held-out sample rows; not spatial blocks,NB03 test_auc_bootstrap_ci.csv
+Soft voting (equal),0.9956634405774933,0.9990645536147046,flood,0.9975945794505824,1690,0.6147928994082841,ROC-AUC,500,individual held-out sample rows; not spatial blocks,NB03 test_auc_bootstrap_ci.csv
+Soft voting (validation-weighted),0.9958522179700426,0.9989952978590705,flood,0.9975945794505825,1690,0.6147928994082841,ROC-AUC,500,individual held-out sample rows; not spatial blocks,NB03 test_auc_bootstrap_ci.csv
+Random Forest (calibrated),0.6494185297857614,0.7815543567644923,landslide,0.7214566929133859,306,0.16993464052287582,ROC-AUC,500,individual held-out sample rows; not spatial blocks,NB03 test_auc_bootstrap_ci.csv
+XGBoost (calibrated),0.5970489725499268,0.747007242887637,landslide,0.6681556632344035,306,0.16993464052287582,ROC-AUC,500,individual held-out sample rows; not spatial blocks,NB03 test_auc_bootstrap_ci.csv
+LightGBM (calibrated),0.5958712201442553,0.7258777603870233,landslide,0.6604330708661418,306,0.16993464052287582,ROC-AUC,500,individual held-out sample rows; not spatial blocks,NB03 test_auc_bootstrap_ci.csv
+Soft voting (equal),0.608391759765552,0.7590974353321575,landslide,0.6839036947304664,306,0.16993464052287582,ROC-AUC,500,individual held-out sample rows; not spatial blocks,NB03 test_auc_bootstrap_ci.csv
+Soft voting (validation-weighted),0.6160707846906945,0.7600121753246752,landslide,0.6847365233192004,306,0.16993464052287582,ROC-AUC,500,individual held-out sample rows; not spatial blocks,NB03 test_auc_bootstrap_ci.csv
