@@ -1,0 +1,32 @@
+{
+  "seed": 32643,
+  "folds": 5,
+  "block_km": 25,
+  "thresholds": [0.8, 0.9, 0.95],
+  "percentile": 0.9,
+  "bootstrap": 999,
+  "map_sources": [
+    ["nrsc_2018", "Flood_2018-1.pdf", "flood", 2018, "NRSC", "fill"],
+    ["nrsc_2019", "Flood_2019-1.pdf", "flood", 2019, "NRSC", "fill"],
+    ["nrsc_2020", "Flood-Inundation-Map_2020.pdf", "flood", 2020, "NRSC", "hatch"],
+    ["crowd_2018", "CROWD_INUNDATION.pdf", "flood", 2018, "SEOC", "marker"],
+    ["gsi_map_2018", "Landslide-2018-1.pdf", "landslide", 2018, "GSI", "marker"],
+    ["ksdma_2019", "Landslide-2019-1.pdf", "landslide", 2019, "KSDMA", "marker"]
+  ],
+  "excluded_variables": {
+    "flood": ["slope_degree", "relative_1000m", "worldcover_fraction_built_up"],
+    "landslide": ["slope_degree", "relief_500m"],
+    "coastal_flood": ["elevation_m", "slope_degree", "coast_distance_m"],
+    "drought": ["spei12_frequency"],
+    "wildfire": ["fuel"]
+  },
+  "method_order": ["process", "entropy", "critic", "fuzzy", "geometric", "topsis", "consensus"],
+  "candidate_shift_m": 250,
+  "matched_climate_years": [2020, 2024],
+  "reference_drought_threshold": -1,
+  "event_exclusions": {"flood": ["2018-08"], "landslide": ["2024-07-30"]},
+  "exposure_population_weights": [0, 0.25, 0.5, 0.75, 1],
+  "topology": "frozen 250 m land centres, EPSG:32643",
+  "marker_offset_em": [0.35, -0.34],
+  "main_sheet_min_coverage": 0.95
+}

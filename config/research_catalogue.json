@@ -1,0 +1,669 @@
+{
+  "notebooks": [
+    {
+      "id": "01",
+      "title": "Repository assessment and dataset inventory",
+      "file": "01_repository_and_dataset_inventory.ipynb",
+      "directory": "01_data_audit"
+    },
+    {
+      "id": "02",
+      "title": "Spatial framework and reference grid",
+      "file": "02_spatial_framework_and_reference_grid.ipynb",
+      "directory": "01_data_audit"
+    },
+    {
+      "id": "03",
+      "title": "Temporal harmonisation and native-resolution assessment",
+      "file": "03_temporal_and_spatial_support_audit.ipynb",
+      "directory": "01_data_audit"
+    },
+    {
+      "id": "04",
+      "title": "Missing-data assessment and imputation",
+      "file": "04_missing_data_and_imputation.ipynb",
+      "directory": "01_data_audit"
+    },
+    {
+      "id": "05",
+      "title": "Terrain and geomorphological analysis",
+      "file": "05_terrain_and_geomorphological_features.ipynb",
+      "directory": "02_feature_engineering"
+    },
+    {
+      "id": "06",
+      "title": "Hydrological and drainage feature engineering",
+      "file": "06_hydrological_and_drainage_features.ipynb",
+      "directory": "02_feature_engineering"
+    },
+    {
+      "id": "07",
+      "title": "Rainfall climatology and precipitation extremes",
+      "file": "07_rainfall_climatology_and_extremes.ipynb",
+      "directory": "02_feature_engineering"
+    },
+    {
+      "id": "08",
+      "title": "Atmospheric conditions and drought indicators",
+      "file": "08_atmospheric_and_drought_features.ipynb",
+      "directory": "02_feature_engineering"
+    },
+    {
+      "id": "09",
+      "title": "Land cover and vegetation dynamics",
+      "file": "09_landcover_and_vegetation_features.ipynb",
+      "directory": "02_feature_engineering"
+    },
+    {
+      "id": "10",
+      "title": "Soil, geology and lithological features",
+      "file": "10_soil_geology_and_lithology.ipynb",
+      "directory": "02_feature_engineering"
+    },
+    {
+      "id": "11",
+      "title": "Coastal morphology and shoreline dynamics",
+      "file": "11_coastal_morphology_and_shoreline_change.ipynb",
+      "directory": "02_feature_engineering"
+    },
+    {
+      "id": "12",
+      "title": "Cyclone, storm and fire-weather features",
+      "file": "12_storm_and_fire_weather_features.ipynb",
+      "directory": "02_feature_engineering"
+    },
+    {
+      "id": "13",
+      "title": "Master feature store and hazard domains",
+      "file": "13_master_feature_store_and_hazard_domains.ipynb",
+      "directory": "03_methodological_foundations"
+    },
+    {
+      "id": "14",
+      "title": "Feature correlation and redundancy analysis",
+      "file": "14_feature_redundancy_and_dimensionality.ipynb",
+      "directory": "03_methodological_foundations"
+    },
+    {
+      "id": "15",
+      "title": "Normalisation and fuzzy membership functions",
+      "file": "15_normalisation_and_fuzzy_membership.ipynb",
+      "directory": "03_methodological_foundations"
+    },
+    {
+      "id": "16",
+      "title": "MCDA feature weighting and method comparison",
+      "file": "16_mcda_and_feature_weighting.ipynb",
+      "directory": "03_methodological_foundations"
+    },
+    {
+      "id": "17",
+      "title": "Inland flood susceptibility",
+      "file": "17_inland_flood_susceptibility.ipynb",
+      "directory": "04_individual_hazards"
+    },
+    {
+      "id": "18",
+      "title": "Landslide susceptibility",
+      "file": "18_landslide_susceptibility.ipynb",
+      "directory": "04_individual_hazards"
+    },
+    {
+      "id": "19",
+      "title": "Coastal inundation susceptibility",
+      "file": "19_coastal_inundation_susceptibility.ipynb",
+      "directory": "04_individual_hazards"
+    },
+    {
+      "id": "20",
+      "title": "Coastal erosion susceptibility",
+      "file": "20_coastal_erosion_susceptibility.ipynb",
+      "directory": "04_individual_hazards"
+    },
+    {
+      "id": "21",
+      "title": "Drought susceptibility",
+      "file": "21_drought_susceptibility.ipynb",
+      "directory": "04_individual_hazards"
+    },
+    {
+      "id": "22",
+      "title": "Wildfire susceptibility",
+      "file": "22_wildfire_susceptibility.ipynb",
+      "directory": "04_individual_hazards"
+    },
+    {
+      "id": "23",
+      "title": "Multi-hazard aggregation and composite indices",
+      "file": "23_multi_hazard_aggregation.ipynb",
+      "directory": "05_multi_hazard"
+    },
+    {
+      "id": "24",
+      "title": "Hazard richness, diversity and spatial overlap",
+      "file": "24_hazard_richness_diversity_and_overlap.ipynb",
+      "directory": "05_multi_hazard"
+    },
+    {
+      "id": "25",
+      "title": "Unsupervised environmental hotspot typologies",
+      "file": "25_unsupervised_hotspot_typologies.ipynb",
+      "directory": "05_multi_hazard"
+    },
+    {
+      "id": "26",
+      "title": "Spatial autocorrelation and hotspot statistics",
+      "file": "26_spatial_autocorrelation_and_hotspots.ipynb",
+      "directory": "05_multi_hazard"
+    },
+    {
+      "id": "27",
+      "title": "Hotspot patch morphology and spatial persistence",
+      "file": "27_hotspot_patches_and_spatial_persistence.ipynb",
+      "directory": "05_multi_hazard"
+    },
+    {
+      "id": "28",
+      "title": "Population and infrastructure exposure",
+      "file": "28_population_and_infrastructure_exposure.ipynb",
+      "directory": "06_exposure_and_risk"
+    },
+    {
+      "id": "29",
+      "title": "Social vulnerability and coping capacity",
+      "file": "29_vulnerability_and_coping_capacity.ipynb",
+      "directory": "06_exposure_and_risk"
+    },
+    {
+      "id": "30",
+      "title": "Exposure-weighted hotspot prioritisation",
+      "file": "30_potential_risk_hotspot_prioritisation.ipynb",
+      "directory": "06_exposure_and_risk"
+    },
+    {
+      "id": "31",
+      "title": "Historical observation evaluation",
+      "file": "31_independent_historical_evaluation.ipynb",
+      "directory": "07_validation_and_uncertainty"
+    },
+    {
+      "id": "32",
+      "title": "Feature ablation and sensitivity analysis",
+      "file": "32_feature_ablation_and_sensitivity.ipynb",
+      "directory": "07_validation_and_uncertainty"
+    },
+    {
+      "id": "33",
+      "title": "Monte Carlo uncertainty propagation",
+      "file": "33_monte_carlo_uncertainty_analysis.ipynb",
+      "directory": "07_validation_and_uncertainty"
+    },
+    {
+      "id": "34",
+      "title": "Robust hotspot consensus and confidence mapping",
+      "file": "34_robust_hotspot_consensus.ipynb",
+      "directory": "07_validation_and_uncertainty"
+    },
+    {
+      "id": "35",
+      "title": "Administrative and watershed-level assessment",
+      "file": "35_administrative_and_watershed_assessment.ipynb",
+      "directory": "08_research_synthesis"
+    },
+    {
+      "id": "36",
+      "title": "Final scientific synthesis and publication products",
+      "file": "36_research_synthesis_and_publication_outputs.ipynb",
+      "directory": "08_research_synthesis"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "K01",
+      "title": "Raw data integrity",
+      "spec": "524/524 existing raw-file checksums unchanged"
+    },
+    {
+      "id": "K02",
+      "title": "Spatial consistency",
+      "spec": "100% of cell-based analysis products aligned with the frozen reference grid"
+    },
+    {
+      "id": "K03",
+      "title": "Spatial identifiers",
+      "spec": "620,877 unique reference land-cell identifiers"
+    },
+    {
+      "id": "K04",
+      "title": "Dataset accountability",
+      "spec": "All 417 logical dataset groups assigned documented processing dispositions"
+    },
+    {
+      "id": "K05",
+      "title": "Feature documentation",
+      "spec": "100% of retained features have units, source, method, directionality and native-support metadata"
+    },
+    {
+      "id": "K06",
+      "title": "Feature completeness",
+      "spec": "Target at least 95% valid coverage within each applicable domain for core continuous features, or document exceptions"
+    },
+    {
+      "id": "K07",
+      "title": "Missing-data management",
+      "spec": "Every retained feature has a missingness assessment and explicit imputation policy"
+    },
+    {
+      "id": "K08",
+      "title": "Imputation validation",
+      "spec": "Every applied imputation method evaluated using appropriate spatial or temporal masking"
+    },
+    {
+      "id": "K09",
+      "title": "Feature redundancy",
+      "spec": "All hazard-specific feature sets assessed using correlation and process-group diagnostics"
+    },
+    {
+      "id": "K10",
+      "title": "Notebook implementation",
+      "spec": "36/36 notebooks implemented with documented dependencies"
+    },
+    {
+      "id": "K11",
+      "title": "Notebook execution",
+      "spec": "All scientifically eligible notebooks execute successfully from a clean environment"
+    },
+    {
+      "id": "K12",
+      "title": "Hazard readiness",
+      "spec": "Six hazard readiness assessments completed with explicit scientific acceptance criteria"
+    },
+    {
+      "id": "K13",
+      "title": "Individual hazards",
+      "spec": "Up to six scientifically supported susceptibility assessments generated"
+    },
+    {
+      "id": "K14",
+      "title": "Weighting comparison",
+      "spec": "At least three justified weighting configurations per eligible hazard"
+    },
+    {
+      "id": "K15",
+      "title": "Method agreement",
+      "spec": "Consensus and disagreement products for every assessed hazard"
+    },
+    {
+      "id": "K16",
+      "title": "Hazard domains",
+      "spec": "Explicit applicability, valid-data and unknown-data masks for all six hazards"
+    },
+    {
+      "id": "K17",
+      "title": "Multi-hazard aggregation",
+      "spec": "At least three justified aggregation configurations"
+    },
+    {
+      "id": "K18",
+      "title": "Hazard overlap",
+      "spec": "Up to 15 unordered hazard-pair comparisons, subject to valid common domains"
+    },
+    {
+      "id": "K19",
+      "title": "Hotspot thresholds",
+      "spec": "At least three alternative hotspot threshold scenarios"
+    },
+    {
+      "id": "K20",
+      "title": "Spatial statistics",
+      "spec": "Global Moran's I, Local Moran's I and Getis-Ord Gi\\* where statistically appropriate"
+    },
+    {
+      "id": "K21",
+      "title": "Spatial neighbourhoods",
+      "spec": "At least three justified neighbourhood configurations"
+    },
+    {
+      "id": "K22",
+      "title": "Population exposure",
+      "spec": "Population conservation assessed against source totals over matching spatial support"
+    },
+    {
+      "id": "K23",
+      "title": "Exposure assessment",
+      "spec": "Individual and multi-hazard hotspot exposure summaries"
+    },
+    {
+      "id": "K24",
+      "title": "Historical evaluation",
+      "spec": "All available observation inventories audited for scientific eligibility"
+    },
+    {
+      "id": "K25",
+      "title": "Evaluation uncertainty",
+      "spec": "Spatially appropriate uncertainty intervals for supported evaluation metrics"
+    },
+    {
+      "id": "K26",
+      "title": "Feature ablation",
+      "spec": "Individual-feature and process-group ablation for every eligible hazard"
+    },
+    {
+      "id": "K27",
+      "title": "Sensitivity analysis",
+      "spec": "All major methodological uncertainty sources evaluated or explicitly deferred"
+    },
+    {
+      "id": "K28",
+      "title": "Monte Carlo analysis",
+      "spec": "Initial target of 1,000 scenarios, adjusted using convergence diagnostics"
+    },
+    {
+      "id": "K29",
+      "title": "Robust hotspots",
+      "spec": "Cell-level hotspot agreement frequencies and uncertainty products"
+    },
+    {
+      "id": "K30",
+      "title": "Administrative summaries",
+      "spec": "Assessment of all 14 Kerala districts, subject to data coverage"
+    },
+    {
+      "id": "K31",
+      "title": "Scientific figures",
+      "spec": "Target 22 publication-quality figures or documented scientifically justified alternatives"
+    },
+    {
+      "id": "K32",
+      "title": "Automated testing",
+      "spec": "100% of required implemented tests pass"
+    },
+    {
+      "id": "K33",
+      "title": "Output lineage",
+      "spec": "100% of final research products recorded in the output manifest"
+    },
+    {
+      "id": "K34",
+      "title": "Public distribution boundary",
+      "spec": "Private source documents and comment-level response mappings are excluded from the public source distribution"
+    },
+    {
+      "id": "K35",
+      "title": "Scientific blockers",
+      "spec": "All 15 existing blockers reviewed and assigned updated evidence-based dispositions"
+    },
+    {
+      "id": "K36",
+      "title": "Reproducibility",
+      "spec": "Complete documented workflow executable using versioned configurations and reproducible commands"
+    }
+  ],
+  "methods": [
+    {
+      "id": "M01",
+      "title": "Dataset provenance auditing",
+      "nb": "NB01"
+    },
+    {
+      "id": "M02",
+      "title": "Spatial harmonisation",
+      "nb": "NB02"
+    },
+    {
+      "id": "M03",
+      "title": "Temporal harmonisation",
+      "nb": "NB03"
+    },
+    {
+      "id": "M04",
+      "title": "Validated spatial imputation",
+      "nb": "NB04"
+    },
+    {
+      "id": "M05",
+      "title": "Terrain derivatives",
+      "nb": "NB05"
+    },
+    {
+      "id": "M06",
+      "title": "Hydrological modelling",
+      "nb": "NB06"
+    },
+    {
+      "id": "M07",
+      "title": "ETCCDI indices",
+      "nb": "NB07"
+    },
+    {
+      "id": "M08",
+      "title": "SPI and SPEI",
+      "nb": "NB08"
+    },
+    {
+      "id": "M09",
+      "title": "Spectral indices",
+      "nb": "NB09"
+    },
+    {
+      "id": "M10",
+      "title": "Pedotransfer functions",
+      "nb": "NB10"
+    },
+    {
+      "id": "M11",
+      "title": "DSAS-compatible analysis",
+      "nb": "NB11"
+    },
+    {
+      "id": "M12",
+      "title": "Storm-track analysis",
+      "nb": "NB12"
+    },
+    {
+      "id": "M13",
+      "title": "Feature integration",
+      "nb": "NB13"
+    },
+    {
+      "id": "M14",
+      "title": "PCA and correlation clustering",
+      "nb": "NB14"
+    },
+    {
+      "id": "M15",
+      "title": "Fuzzy membership",
+      "nb": "NB15"
+    },
+    {
+      "id": "M16",
+      "title": "Equal weighting",
+      "nb": "NB16"
+    },
+    {
+      "id": "M17",
+      "title": "Shannon entropy",
+      "nb": "NB16"
+    },
+    {
+      "id": "M18",
+      "title": "CRITIC",
+      "nb": "NB16"
+    },
+    {
+      "id": "M19",
+      "title": "AHP",
+      "nb": "NB16"
+    },
+    {
+      "id": "M20",
+      "title": "Weighted Linear Combination",
+      "nb": "NB17–22"
+    },
+    {
+      "id": "M21",
+      "title": "Fuzzy overlay",
+      "nb": "NB17–22"
+    },
+    {
+      "id": "M22",
+      "title": "TOPSIS",
+      "nb": "NB17–22"
+    },
+    {
+      "id": "M23",
+      "title": "Ordered Weighted Averaging",
+      "nb": "NB23"
+    },
+    {
+      "id": "M24",
+      "title": "Hazard richness",
+      "nb": "NB24"
+    },
+    {
+      "id": "M25",
+      "title": "Shannon diversity",
+      "nb": "NB24"
+    },
+    {
+      "id": "M26",
+      "title": "Jaccard similarity",
+      "nb": "NB24"
+    },
+    {
+      "id": "M27",
+      "title": "Lift analysis",
+      "nb": "NB24"
+    },
+    {
+      "id": "M28",
+      "title": "K-means",
+      "nb": "NB25"
+    },
+    {
+      "id": "M29",
+      "title": "Gaussian mixture models",
+      "nb": "NB25"
+    },
+    {
+      "id": "M30",
+      "title": "Global Moran's I",
+      "nb": "NB26"
+    },
+    {
+      "id": "M31",
+      "title": "Local Moran's I",
+      "nb": "NB26"
+    },
+    {
+      "id": "M32",
+      "title": "Getis-Ord Gi\\*",
+      "nb": "NB26"
+    },
+    {
+      "id": "M33",
+      "title": "Connected components",
+      "nb": "NB27"
+    },
+    {
+      "id": "M34",
+      "title": "Exposure intersection",
+      "nb": "NB28"
+    },
+    {
+      "id": "M35",
+      "title": "Vulnerability MCDA",
+      "nb": "NB29"
+    },
+    {
+      "id": "M36",
+      "title": "Bivariate prioritisation",
+      "nb": "NB30"
+    },
+    {
+      "id": "M37",
+      "title": "Event concentration ratio",
+      "nb": "NB31"
+    },
+    {
+      "id": "M38",
+      "title": "Spatial block bootstrap",
+      "nb": "NB31"
+    },
+    {
+      "id": "M39",
+      "title": "Feature ablation",
+      "nb": "NB32"
+    },
+    {
+      "id": "M40",
+      "title": "Monte Carlo simulation",
+      "nb": "NB33"
+    },
+    {
+      "id": "M41",
+      "title": "Multi-method consensus",
+      "nb": "NB34"
+    },
+    {
+      "id": "M42",
+      "title": "Zonal statistics",
+      "nb": "NB35"
+    },
+    {
+      "id": "M43",
+      "title": "Reproducible scientific synthesis",
+      "nb": "NB36"
+    },
+    {
+      "id": "H01",
+      "title": "Environmental features exhibit substantial redundancy that affects susceptibility weighting.",
+      "nb": "NB14, NB16"
+    },
+    {
+      "id": "H02",
+      "title": "Alternative normalisation and membership functions produce different susceptibility distributions.",
+      "nb": "NB15, NB32"
+    },
+    {
+      "id": "H03",
+      "title": "Objective weighting methods produce different hotspot configurations from equal weighting.",
+      "nb": "NB16–22"
+    },
+    {
+      "id": "H04",
+      "title": "Process-group weighting reduces the influence of redundant environmental indicators.",
+      "nb": "NB14, NB16, NB32"
+    },
+    {
+      "id": "H05",
+      "title": "Multi-hazard susceptibility exhibits spatially coherent clustering.",
+      "nb": "NB23, NB26"
+    },
+    {
+      "id": "H06",
+      "title": "High multi-hazard susceptibility does not necessarily coincide with high population exposure.",
+      "nb": "NB23, NB28, NB30"
+    },
+    {
+      "id": "H07",
+      "title": "Hazard aggregation methods influence hotspot extent and administrative rankings.",
+      "nb": "NB23, NB32, NB35"
+    },
+    {
+      "id": "H08",
+      "title": "Recorded historical observations concentrate disproportionately in high-susceptibility areas.",
+      "nb": "NB31"
+    },
+    {
+      "id": "H09",
+      "title": "A subset of hotspot locations remains stable across plausible methodological configurations.",
+      "nb": "NB33, NB34"
+    },
+    {
+      "id": "H10",
+      "title": "Coastal domain definitions materially affect statewide multi-hazard comparisons.",
+      "nb": "NB19, NB20, NB23, NB32"
+    }
+  ]
+}

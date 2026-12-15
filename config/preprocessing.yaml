@@ -1,0 +1,56 @@
+project:
+  name: Kerala Multi-Hazard Dataset Preparation
+  timezone: Asia/Kolkata
+  random_seed: 42
+
+paths:
+  raw: data/raw
+  interim: data/interim/preprocessing
+  processed: data/processed
+  metadata: data/metadata
+  reports: reports/preprocessing
+  qc: outputs/audit/preprocessing_qc
+  log: outputs/audit/preprocessing_run.log
+
+spatial:
+  analysis_crs: EPSG:32643
+  area_crs: EPSG:6933
+  resolution_m: 250
+  processing_buffer_m: 10000
+  expected_width: 1192
+  expected_height: 2065
+  expected_land_cells: 605518
+  land_cell_rule: pixel_center_within_validated_state_boundary
+  grid_anchor: integer_multiples_of_resolution_from_projected_origin
+  resampling:
+    continuous: area_weighted_mean_where_supported
+    categorical: class_area_fractions
+    population_counts: conservative_sum
+    event_observations: retain_source_time_and_count_coverage
+
+hazards:
+  core: [flood, landslide, coastal_flood, coastal_erosion, drought, wildfire]
+  optional: [cyclone, extreme_precipitation, agricultural_drought, hydrological_drought, groundwater_stress]
+  evidence_classes:
+    - verified_hazard_occurrence
+    - remotely_sensed_hazard_observation
+    - operational_proxy_label
+    - model_generated_susceptibility
+    - expert_defined_scenario
+    - uncertain_or_unverified_observation
+
+execution:
+  raster_window_size: 512
+  vector_chunk_size: 50000
+  quantile_sample_cap_per_band: 100000
+  archive_member_chunk_size: 4194304
+  allow_archive_extraction: false
+  preserve_raw: true
+  write_atomic: true
+  resume: true
+  download_external_data: false
+
+review_inputs:
+  manuscript: null
+  reviewer_report: null
+  note: Supply file paths through CLI flags; source documents are read-only research inputs.

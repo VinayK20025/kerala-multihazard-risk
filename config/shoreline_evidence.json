@@ -1,0 +1,16 @@
+{
+  "atlas": "Shoreline_Change_Atlas_Vol-III.pdf",
+  "kerala_sheets_inclusive": [58, 112],
+  "dates_inclusive": [121, 124],
+  "htl_strokes_rgb": {"old": [0.0, 0.361, 0.902], "recent": [0.145, 0.58, 0.0]},
+  "legend_strokes_rgb": {"old": [0.0, 0.361, 0.902], "recent": [0.22, 0.659, 0.0]},
+  "baseline_spacing_m": 250,
+  "tangent_half_width_m": 60,
+  "transect_half_width_m": 200,
+  "land_test_m": [250, 500],
+  "osm_max_distance_m": 200,
+  "source_planimetry_m": 6.25,
+  "image_pixel_m": 5.8,
+  "pdf_vertex_step_pt": 0.24,
+  "role": "local historical diagnostic only"
+}

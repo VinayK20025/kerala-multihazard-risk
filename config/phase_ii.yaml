@@ -1,0 +1,70 @@
+project:
+  name: Kerala Multi-Hazard Preprocessing Phase II
+  random_seed: 42
+
+grid:
+  version: kerala_250m_epsg32643_v1
+  resolution_m: 250
+  crs: EPSG:32643
+  width: 1198
+  height: 2071
+  land_cells: 620877
+  expected_land_cells: 620877
+  spatial_block_size_m: 25000
+
+terrain:
+  native_resolution_m: 30
+  processing_halo_m: 3000
+  derivative_window_cells: 3
+  minimum_slope_degree: 0.1
+
+landcover:
+  target_subpixels_per_cell: 25
+  target_row_chunk: 32
+
+validation:
+  spatial_folds: 5
+
+diagnostics:
+  correlation_sample_size: 10000
+  high_correlation_threshold: 0.9
+
+paths:
+  raw: data/raw
+  raw_manifest: data/metadata/MASTER_FILE_INVENTORY.csv
+  grid: data/processed/reference/analysis_grid_250m.tif
+  mask: data/processed/reference/kerala_land_mask_250m.tif
+  grid_index: data/processed/reference/grid_index_250m.parquet
+  phase_ii_grid_index: data/processed/reference/phase_ii_grid_index_250m.parquet
+  population_raster: data/processed/exposure/population_count_2024_250m.tif
+  worldcover_mode: data/processed/landcover/worldcover_2021_mode_250m.tif
+  event_catalogue: data/processed/validation/event_partitions.csv
+  boundary_validation: data/metadata/BOUNDARY_AND_GRID_VALIDATION.json
+  interim: data/interim/phase_ii
+  derived: data/derived/phase_ii
+  processed_predictors: data/processed/predictors/phase_ii
+  processed_hazards: data/processed/hazards/phase_ii
+  feature_store: data/processed/feature_store/phase_ii
+  validation: data/processed/validation/phase_ii
+  metadata: data/metadata/phase_ii
+  reports: reports/preprocessing/phase_ii
+  run_marker: data/metadata/PHASE_II_RUN.json
+  log: outputs/audit/phase_ii_preprocessing_run.log
+
+sources:
+  dem: data/raw/gee_review_revisions/srtm_30m/kerala_srtm_gl1_003_mosaic_30m.tif
+  flow_accumulation: data/raw/gee_review_revisions/hydrosheds/hydrosheds_flow_accumulation_15arcsec.tif
+  flow_direction: data/raw/gee_review_revisions/hydrosheds/hydrosheds_flow_direction_15arcsec.tif
+  imd_rainfall: data/raw/imdweb_TE9lY035.nc
+  flood_inventory: data/raw/india_flood_inventory.geojson
+  gsi_landslides: data/raw/gsi_landslide_inventory.geojson
+  dans_landslides: data/raw/doi-10.17026-dans-x6c-y7x2/Kerela landslide.shp
+  district_boundaries: data/processed/base_layers/kerala_district_boundaries.gpkg
+  ibtracs_ni: data/raw/ibtracs.NI.list.v04r01.csv
+  worldpop: data/raw/ind_pop_2024_UC_100m_R2024A_v1.tif
+
+execution:
+  preserve_raw: true
+  write_atomic: true
+  allow_downloads: false
+  raster_window_size: 512

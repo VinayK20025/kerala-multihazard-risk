@@ -1,0 +1,60 @@
+workflow: feature_study
+version: 1
+seed: 32643
+grid: {width: 1198, height: 2071, crs: 'EPSG:32643', cells: 620877, transform: [250, 0, 475500, 0, -250, 1424750]}
+raw_count: 524
+groups: 417
+terrain_scales_m: [250, 500, 1000, 2000]
+stream_cells: [25, 100, 400]
+coast_km: [5, 10, 20]
+coast_m: [5, 10, 20]
+fuel_min: 0.1
+water_max: 0.5
+baseline: [1981, 2010]
+rain_period: [2020, 2025]
+atmosphere_period: [2018, 2024]
+storm_period: [1980, 2024]
+coverage_target: 0.95
+normalisation: [0.02, 0.98]
+correlation: [0.8, 0.9, 0.95]
+sample: 12000
+thresholds: [0.8, 0.9, 0.95]
+weights: [process, entropy, critic]
+neighbours: [rook, queen, band500, knn8]
+permutations: 199
+fdr: 0.05
+clusters: [3, 4, 5, 6]
+bootstrap: 999
+scenarios: 1000
+batch: 50
+robustness: [0.2, 0.5, 0.8]
+convergence_mae: 0.01
+# Each group receives equal baseline weight. Signs encode increased physical susceptibility.
+hazards:
+  flood:
+    storage: {slope_degree: -1, relative_1000m: -1}
+    drainage: {river_distance_m: -1, upstream_cells: 1}
+    forcing: {rx5day: 1}
+    runoff: {worldcover_fraction_built_up: 1}
+  landslide:
+    instability: {slope_degree: 1, relief_500m: 1}
+    wetting: {rx3day: 1}
+    disturbance: {road_distance_m: -1}
+    structure: {lineament_distance_m: -1}
+  coastal_flood:
+    terrain: {elevation_m: -1, slope_degree: -1}
+    marine_access: {coast_distance_m: -1, spill_m: -1}
+  coastal_erosion:
+    morphology: {slope_degree: 1}
+    shoreline_change: {}
+    wave_or_sediment: {}
+  drought:
+    persistent_deficit: {spei12_frequency: 1}
+    supply: {p_pet: -1}
+    demand: {tc_vpd: 1}
+  wildfire:
+    fuel: {fuel: 1}
+    drying: {tc_vpd: 1, tc_deficit: 1}
+    weather: {tc_tmax: 1, tc_wind: 1}
+    spread: {slope_degree: 1}
+    access: {road_distance_m: -1}

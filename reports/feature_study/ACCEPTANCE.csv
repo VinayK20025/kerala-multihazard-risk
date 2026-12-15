@@ -1,0 +1,37 @@
+id,title,spec,evidence,scope,disposition
+K01,Raw data integrity,524/524 existing raw-file checksums unchanged,data/metadata/phase_iii/REPOSITORY_AUDIT.json,524 of 524 raw files verified by SHA-256,verified
+K02,Spatial consistency,100% of cell-based analysis products aligned with the frozen reference grid,reports/feature_study/RELEASE.json,"All stage cell tables checked against the reference index and analysis rasters against its shape, transform, CRS and mask",verified
+K03,Spatial identifiers,"620,877 unique reference land-cell identifiers",data/metadata/phase_iii/GRID.json,"620877 unique land centres, EPSG:32643",verified
+K04,Dataset accountability,All 417 logical dataset groups assigned documented processing dispositions,data/metadata/phase_iii/FINAL_DATASET_DISPOSITIONS.csv,"417 groups reviewed, 75 groups linked to an output",verified
+K05,Feature documentation,"100% of retained features have units, source, method, directionality and native-support metadata",data/processed/feature_store/phase_iii/MASTER_FEATURE_DICTIONARY.csv,150 feature records with complete core metadata,verified
+K06,Feature completeness,"Target at least 95% valid coverage within each applicable domain for core continuous features, or document exceptions",data/processed/feature_store/phase_iii/hazard_missing.csv,"Drought valid in 83.1% of applicable cells, erosion excluded",qualified
+K07,Missing-data management,Every retained feature has a missingness assessment and explicit imputation policy,data/processed/feature_store/phase_iii/MASTER_FEATURE_MISSINGNESS.csv,3348338 missing values before and 3348338 after review,verified
+K08,Imputation validation,Every applied imputation method evaluated using appropriate spatial or temporal masking,data/derived/phase_iii/imputation/validation.csv,"9 diagnostic trials, no fill adopted",qualified
+K09,Feature redundancy,All hazard-specific feature sets assessed using correlation and process-group diagnostics,data/derived/phase_iii/feature_diagnostics/summary.csv,"Spearman, mutual information, VIF, PCA and three clustering thresholds",verified
+K10,Notebook implementation,36/36 notebooks implemented with documented dependencies,reports/feature_study/notebooks.json,36 notebooks across eight directories,verified
+K11,Notebook execution,All scientifically eligible notebooks execute successfully from a clean environment,reports/feature_study/notebooks.json,36 executed with fresh Python kernels on the recorded host,qualified
+K12,Hazard readiness,Six hazard readiness assessments completed with explicit scientific acceptance criteria,data/metadata/phase_iii/FINAL_READINESS.json,"five gates open, erosion withheld",qualified
+K13,Individual hazards,Up to six scientifically supported susceptibility assessments generated,results/05_individual_hazards/hazards.csv,five eligible pathways,qualified
+K14,Weighting comparison,At least three justified weighting configurations per eligible hazard,data/processed/mcda_inputs/phase_iii/weights.csv,"Process, entropy and CRITIC budgets for five hazards",verified
+K15,Method agreement,Consensus and disagreement products for every assessed hazard,results/05_individual_hazards/method_agreement.csv,Cellwise median and dispersion across five methods for all eligible hazards,verified
+K16,Hazard domains,"Explicit applicability, valid-data and unknown-data masks for all six hazards",data/processed/hazard_domains/phase_iii/domains.parquet,"Six sets of applicability, validity and unknown masks",verified
+K17,Multi-hazard aggregation,At least three justified aggregation configurations,results/06_multi_hazard/aggregation.csv,"Mean, maximum, ordered weighted average and geometric mean",verified
+K18,Hazard overlap,"Up to 15 unordered hazard-pair comparisons, subject to valid common domains",results/07_hazard_overlap/overlap.csv,ten supported pairs,qualified
+K19,Hotspot thresholds,At least three alternative hotspot threshold scenarios,results/06_multi_hazard/aggregation.csv,"P80, P90 and P95 on fixed support",verified
+K20,Spatial statistics,"Global Moran's I, Local Moran's I and Getis-Ord Gi\* where statistically appropriate",results/08_spatial_statistics/global.csv,exchangeability and permutation resolution limit inference,qualified
+K21,Spatial neighbourhoods,At least three justified neighbourhood configurations,data/processed/spatial_weights/phase_iii/neighbours.csv,"Rook, queen, 500 m and 8 nearest neighbours",verified
+K22,Population exposure,Population conservation assessed against source totals over matching spatial support,data/metadata/phase_iii/PREPROCESSING_DASHBOARD.json,Relative difference 0.000929%,verified
+K23,Exposure assessment,Individual and multi-hazard hotspot exposure summaries,results/10_exposure/summary.csv,"9 selections, with population and mapped assets",verified
+K24,Historical evaluation,All available observation inventories audited for scientific eligibility,data/processed/validation/phase_iii/observation_roles.csv,no confirmed independent evaluation,qualified
+K25,Evaluation uncertainty,Spatially appropriate uncertainty intervals for supported evaluation metrics,results/13_validation/capture.csv,descriptive block intervals only,qualified
+K26,Feature ablation,Individual-feature and process-group ablation for every eligible hazard,results/14_sensitivity/ablation.csv,41 omissions spanning all eligible hazards,verified
+K27,Sensitivity analysis,All major methodological uncertainty sources evaluated or explicitly deferred,reports/feature_study/METHODS.md,unsupported source substitution and fill scenarios deferred,qualified
+K28,Monte Carlo analysis,"Initial target of 1,000 scenarios, adjusted using convergence diagnostics",results/15_uncertainty/convergence.csv,"1000 scenarios, final update MAE 0.001445",verified
+K29,Robust hotspots,Cell-level hotspot agreement frequencies and uncertainty products,results/16_robust_hotspots/consensus.parquet,"Five agreement thresholds, primary cutoff 80%",verified
+K30,Administrative summaries,"Assessment of all 14 Kerala districts, subject to data coverage",results/17_administrative_assessment/district.csv,14 districts plus unassigned residual,qualified
+K31,Scientific figures,Target 22 publication-quality figures or documented scientifically justified alternatives,results/18_publication/captions.csv,"22 figures as PNG and PDF, plus combined atlas",verified
+K32,Automated testing,Historical test result and reproducibility limits documented,reports/preprocessing/phase_iii/33_AUTOMATED_TEST_REPORT.md,"32 QA checks passed in the recorded local release; runnable test source and detailed log are not included",qualified
+K33,Output lineage,100% of final research products recorded in the output manifest,data/metadata/phase_iii/MASTER_RESEARCH_OUTPUT_MANIFEST.csv,Release ledger excludes manifest and checksum list themselves,verified
+K34,Public distribution boundary,"Private source documents and comment-level response mappings are excluded from the public source distribution",.gitignore,The core code and public methods documentation remain available,verified
+K35,Scientific blockers,All 15 existing blockers reviewed and assigned updated evidence-based dispositions,data/metadata/phase_iii/FINAL_SCIENTIFIC_BLOCKERS.csv,15 updated dispositions including restricted use of atlas evidence,qualified
+K36,Reproducibility,Input requirements and supported workflow clearly documented,reports/feature_study/REPRODUCE.md,"Commands documented; exact run inputs, checksum inventory, and baseline products are not included in this source-only release",qualified

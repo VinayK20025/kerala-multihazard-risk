@@ -1,0 +1,71 @@
+{
+  "generated_utc": "2026-12-14T18:03:21.355739+00:00",
+  "run_id": "kerala-prep-20261214T170005Z",
+  "total_raw_files_discovered": 524,
+  "total_logical_datasets": 417,
+  "total_archives_inspected": 79,
+  "total_exact_duplicate_files": 62,
+  "total_datasets_successfully_processed": 2,
+  "total_files_documentation_only": 30,
+  "total_files_excluded_or_deferred": 340,
+  "total_files_requiring_manual_review": 4,
+  "total_unresolved_provenance_records": 417,
+  "total_processing_failures": 0,
+  "analysis_ready_raster_products": 3,
+  "analysis_ready_vector_products": 2,
+  "analysis_ready_tabular_products": 2,
+  "temporal_product_records": 524,
+  "candidate_validation_events": 2,
+  "prepared_environmental_features": 0,
+  "automated_tests": {
+    "status": "passed",
+    "tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 3.509
+  },
+  "output_storage_bytes": 68371669,
+  "execution_duration_seconds": 1842.262,
+  "grid": {
+    "crs": "EPSG:32643",
+    "area_crs": "EPSG:6933",
+    "resolution_m": 250,
+    "processing_buffer_m": 10000,
+    "bounds_projected_m": [
+      475500,
+      907000,
+      775000,
+      1424750
+    ],
+    "width": 1198,
+    "height": 2071,
+    "transform": [
+      250.0,
+      0.0,
+      475500.0,
+      0.0,
+      -250.0,
+      1424750.0
+    ],
+    "land_mask_rule": "pixel center within validated state boundary; fractional coverage estimated on a 4x4 subgrid",
+    "buffer_mask_rule": "pixel center within 10 km buffer around state boundary",
+    "stable_cell_id_rule": "(floor(center_y/resolution) << 32) | floor(center_x/resolution) in the projected CRS",
+    "land_cell_count": 620877,
+    "buffer_cell_count": 859820,
+    "land_area_from_pixel_centers_km2": 38804.8125,
+    "land_area_equal_area_km2": 38809.80822316339,
+    "expected_manuscript_grid": {
+      "width": 1192,
+      "height": 2065,
+      "land_cells": 605518
+    },
+    "grid_checks": {
+      "expected_width_match": false,
+      "expected_height_match": false,
+      "expected_land_cell_count_match": false
+    },
+    "grid_status": "partially_verified"
+  },
+  "completion_status": "partial_with_documented_scientific_gaps"
+}

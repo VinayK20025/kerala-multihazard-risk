@@ -1,0 +1,362 @@
+[
+  [
+    "audit",
+    "data/metadata/phase_iii/MASTER_DATASET_INVENTORY.csv",
+    "Which sources account for storage and duplication?",
+    "A physical file can be a sidecar, so file counts exceed logical sources.",
+    "B_g=sum of file sizes within category g",
+    "df.groupby('category').file_size_bytes.sum().div(2**30)",
+    "GiB per source class",
+    "Checksum groups identify identical bytes only. Empty files provide no environmental evidence."
+  ],
+  [
+    "audit",
+    "data/processed/reference/phase_ii_grid_index_250m.parquet",
+    "How do fractional cells affect district area?",
+    "Boundary cells should change fractional areas more than interior cells.",
+    "A=sum of f_i times 250 squared in square metres",
+    "df.groupby(df.district_name.fillna('Unassigned')).land_fraction_4x4_estimate.sum()*.0625",
+    "Projected fractional area in square kilometres",
+    "Use equal-area corner transforms for results. Subgrid fractions approximate the boundary and some districts remain unmatched."
+  ],
+  [
+    "climate",
+    "data/derived/phase_iii/climate/precipitation/domain.csv",
+    "Do source gaps intersect the land centres?",
+    "The source window includes many cells beyond the state.",
+    "n_g=sum of centres linked to source g",
+    "df.groupby(['valid_days',df.centres.gt(0)]).size()",
+    "Source cells by days and linkage",
+    "Do not infer local rainfall detail from repeated coarse values. Monthly summaries cover six years."
+  ],
+  [
+    "imputation",
+    "data/derived/phase_iii/imputation/validation.csv",
+    "Does IDW improve on the nearest point?",
+    "Local continuity may lower interpolation error within a subbasin.",
+    "RMSE=sqrt(mean of squared masked errors)",
+    "df.groupby(['feature','method']).rmse.mean()",
+    "Masked RMSE in feature units",
+    "Compare methods within each feature. Blocked inland gaps differ from coastal voids and missing physical processes."
+  ],
+  [
+    "terrain",
+    "data/derived/phase_iii/terrain/features.parquet",
+    "How much relief emerges at wider scales?",
+    "Larger windows should span greater elevation ranges.",
+    "R_d=max(z)-min(z) within distance d along grid axes",
+    "df.filter(regex='^relief_').median()",
+    "Median relief in metres",
+    "Local means smooth extreme slope. Curvature uses native gradients and can be undefined over flat terrain."
+  ],
+  [
+    "hydrology",
+    "data/derived/phase_iii/hydrology/thresholds.csv",
+    "Does a higher initiation threshold improve correspondence with mapped rivers?",
+    "Larger channels should be better represented by mapped rivers.",
+    "C=count of stream cells within 500 m divided by all stream cells on reporting support",
+    "df.set_index('threshold').river_within_500m",
+    "Fraction within 500 m",
+    "Higher thresholds trade tributaries for agreement. Cut links and negative drainage heights prevent validated HAND."
+  ],
+  [
+    "climate",
+    "data/derived/phase_iii/climate/precipitation/annual.parquet",
+    "How does extreme rain change with accumulation time?",
+    "Longer within-year windows should capture sustained monsoon rain.",
+    "Rx_k=max of k consecutive daily sums",
+    "df.groupby('year').rx5day.median()",
+    "Median annual Rx5day in mm",
+    "The source window includes adjacent cells. Annual windows and pooled percentiles give short-period descriptors."
+  ],
+  [
+    "drought",
+    "data/derived/phase_iii/drought/periods.csv",
+    "How does prolonged deficit frequency vary across periods?",
+    "The two climate windows can yield distinct frequencies.",
+    "F=count of valid SPEI months at or below -1 divided by all months",
+    "df.groupby(['scale','period']).frequency.median()",
+    "Median source frequency",
+    "The supplied index already incorporates a long historical fit. The reserved interval shares the source."
+  ],
+  [
+    "vegetation",
+    "data/derived/phase_iii/landcover/features.parquet",
+    "How much cover can supply wildland fuel?",
+    "Tree, shrub and grass cover may dominate the potential fuel fraction.",
+    "F=f_tree+f_grass+f_shrub",
+    "df.fuel.quantile([.05,.25,.5,.75,.95])",
+    "Fuel fraction by quantile",
+    "Woody plantations and natural forest may be confused. Optical reflectance composites cannot be inferred from these classes."
+  ],
+  [
+    "soil",
+    "data/derived/phase_iii/soil/features.parquet",
+    "Do the dominant soil components conserve texture fractions?",
+    "The top layer should sum to approximately 100 percent by weight.",
+    "S=sand+silt+clay",
+    "df[['soil_SAND','soil_SILT','soil_CLAY']].sum(axis=1,min_count=3).value_counts().head(8)",
+    "Centre count by texture sum",
+    "The dominant mapping-unit component loses subunit variation. Formation codes lack a universal ordering."
+  ],
+  [
+    "synthesis",
+    "data/derived/phase_iii/shoreline/atlas_transects.parquet",
+    "How much two-period shoreline movement can be resolved on paired Kerala sheets?",
+    "Map precision, dates and the location of land centres should constrain the usable sample.",
+    "The shoreline module measures change along local normals to the early high-tide line. Positive NSM points seaward. SCE = |NSM| for two positions. EPR = NSM / elapsed years for a unique date pair. See [the atlas audit](../../reports/feature_study/SHORELINE_EVIDENCE.md) and [implementation](../../preprocessing_pipeline/research/shoreline.py).",
+    "pd.Series({'accepted transects': len(df), 'unique date pair': df.epr_m_year.count(), 'movement beyond stress allowance': (df.sce_m > df.allowance_m).sum(), 'linked to land': df.reporting_cell.count(), 'linked land cells': df.reporting_cell.nunique()})",
+    "Transects and distinct linked cells",
+    "Partial sheet support and uncertain tidal and seasonal offsets preclude generalisation. The study generates this retrospective diagnostic during synthesis so observations stay separate from the model. The marine terrain comparison is in NB19."
+  ],
+  [
+    "wildfire",
+    "data/processed/validation/phase_iii/burn_quality.csv",
+    "Do product quality flags and dates support fire screening?",
+    "Reported burn days should fall within their monthly bands.",
+    "D_y=sum of detections with QA low three bits equal to 3",
+    "df.groupby('year').detections.sum()",
+    "Regional burn detections by year",
+    "Weather proxies omit daily fuel dynamics. Regional storm tracks and burn pixels have distinct supports and neither establishes local losses."
+  ],
+  [
+    "feature_store",
+    "data/processed/feature_store/phase_iii/MASTER_FEATURE_STORE_250M.parquet",
+    "Which core indicators limit comparable support?",
+    "Drought availability may constrain comparison more than terrain.",
+    "C_j=valid cells divided by land cells",
+    "df[['slope_degree','rx5day','spei12_frequency','tc_vpd','spill_m']].notna().mean()",
+    "Observed fraction",
+    "Completeness depends on source support. Read domains.parquet before interpreting the joint area."
+  ],
+  [
+    "diagnostics",
+    "data/derived/phase_iii/feature_diagnostics/summary.csv",
+    "Which indicators repeat spatial information?",
+    "Similar terrain derivatives should covary across space.",
+    "D=1 divided by sum of squared PCA variance shares",
+    "df.set_index('hazard').effective_dimension",
+    "Effective dimensions",
+    "Native-cell stratification reduces repetition. PCA signs and variance do not establish causal importance."
+  ],
+  [
+    "membership",
+    "data/derived/phase_iii/fuzzy_membership/register.csv",
+    "Which response curves have been assigned?",
+    "Alternative slopes may alter intermediate membership values.",
+    "mu(x)=[logistic(x)-logistic(0)]/[logistic(1)-logistic(0)]",
+    "df.groupby(['hazard','curve']).size()",
+    "Fitted responses",
+    "Empirical cut points express relative gradients. Mechanisms and signs are recorded for each hazard."
+  ],
+  [
+    "reports",
+    "data/processed/mcda_inputs/phase_iii/weights.csv",
+    "Do statistical budgets depart from process budgets?",
+    "Contrast and correlation can shift shares among indicators.",
+    "w_j proportional to sd_j times sum of (1-r_jk) for CRITIC",
+    "df.pivot_table(index=['hazard','feature'],columns='method',values='weight').eval('critic-process').abs().nlargest(10)",
+    "Largest absolute weight shifts",
+    "Balanced and unbalanced weights quantify replication effects. Expert judgements were unavailable."
+  ],
+  [
+    "individual",
+    "results/05_individual_hazards/flood/scores.parquet",
+    "How do flood scores vary with method?",
+    "Low local relief and drainage proximity favour ponding.",
+    "S=median of three linear budgets and two fuzzy overlays",
+    "df.drop(columns=['cell_id','disagreement','top10']).quantile(.9)",
+    "Upper-decile cutoffs by method",
+    "Built area represents runoff potential and also enters exposure."
+  ],
+  [
+    "individual",
+    "results/05_individual_hazards/landslide/scores.parquet",
+    "How do landslide scores vary with method?",
+    "Steep, wet slopes near roads may favour instability.",
+    "S=median of three linear budgets and two fuzzy overlays",
+    "df.drop(columns=['cell_id','disagreement','top10']).quantile(.9)",
+    "Upper-decile cutoffs by method",
+    "Slope and relief share a single baseline process budget. Geological controls remain uncertain."
+  ],
+  [
+    "individual",
+    "results/05_individual_hazards/coastal_flood/scores.parquet",
+    "How do coastal flood scores vary with method?",
+    "Lower marine barriers can increase relative inundation potential.",
+    "S=median of three linear budgets and two fuzzy overlays",
+    "df.drop(columns=['cell_id','disagreement','top10']).quantile(.9)",
+    "Upper-decile cutoffs by method",
+    "Water-level, wave and tide dynamics remain unresolved."
+  ],
+  [
+    "individual",
+    "data/processed/hazards/phase_iii/coastal_erosion/process_groups.parquet",
+    "Can erosion be ranked from the available shoreline?",
+    "Missing change rates or marine forcing should withhold this index.",
+    "ready=all essential process groups available",
+    "df.drop(columns='cell_id').sum()",
+    "Cells with each required group",
+    "NB11 recovered local historical observations. Many sheets lack paired vectors or matching dates, and no defensible wave or sediment layer is available. The gate counts only complete scoring groups. Coastal erosion susceptibility is withheld."
+  ],
+  [
+    "individual",
+    "results/05_individual_hazards/drought/scores.parquet",
+    "How do drought scores vary with method?",
+    "Historical persistence and recent atmospheric demand may coincide.",
+    "S=median of three linear budgets and two fuzzy overlays",
+    "df.drop(columns=['cell_id','disagreement','top10']).quantile(.9)",
+    "Upper-decile cutoffs by method",
+    "SPEI gaps restrict comparisons and the periods differ."
+  ],
+  [
+    "individual",
+    "results/05_individual_hazards/wildfire/scores.parquet",
+    "How do wildfire scores vary with method?",
+    "Fuel continuity can amplify the effect of atmospheric drying.",
+    "S=median of three linear budgets and two fuzzy overlays",
+    "df.drop(columns=['cell_id','disagreement','top10']).quantile(.9)",
+    "Upper-decile cutoffs by method",
+    "Combustible cover includes plantations. Fire use and suppression remain unresolved."
+  ],
+  [
+    "aggregate",
+    "results/06_multi_hazard/aggregation.csv",
+    "What changes when compensation between hazards is reduced?",
+    "Maximum and mean scoring may select different areas.",
+    "OWA=(mean+maximum)/2",
+    "df.query('q==0.9').set_index(['domain','method']).jaccard_mean",
+    "Top-decile overlap with mean",
+    "Coastal overlap requires a separate denominator. Ranks have no loss units."
+  ],
+  [
+    "aggregate",
+    "results/07_hazard_overlap/overlap.csv",
+    "Which high-score pairs occupy the same space?",
+    "Shared gradients can increase overlap.",
+    "lift=P(A and B)/(P(A)P(B))",
+    "df.query('q==0.9').set_index(['a','b']).lift",
+    "Symmetric lift",
+    "Thresholds are pair-specific. Overlap gives no direction of influence."
+  ],
+  [
+    "typology",
+    "results/09_hotspot_typologies/trials.csv",
+    "How many distinct environmental profiles are supported?",
+    "Cluster quality may decline as partitions become finer.",
+    "silhouette=(b-a)/max(a,b)",
+    "df.set_index('k').silhouette",
+    "Mean silhouette",
+    "Inspect adjusted Rand scores across seeds. Environmental classes are unordered."
+  ],
+  [
+    "spatial",
+    "results/08_spatial_statistics/global.csv",
+    "How sensitive is clustering to neighbouring cells?",
+    "Positive spatial association should persist across neighbourhood definitions.",
+    "I=(n/S0) times (z transpose W z)/(z transpose z)",
+    "df.set_index('name').moran",
+    "Global Moran I",
+    "The exchangeable-cell null ignores native spatial dependence. Interpret adjusted local tests as descriptive."
+  ],
+  [
+    "patches",
+    "results/08_spatial_statistics/patches/size_sensitivity.csv",
+    "How fragmented are the upper-decile patches?",
+    "Larger minimum patch sizes may remove isolated hotspots.",
+    "compactness=4 pi A/P squared",
+    "df.set_index('min_cells').km2",
+    "Area in retained patches in square kilometres",
+    "Four-neighbour connectivity excludes diagonal contacts. Perimeters depend on pixel size."
+  ],
+  [
+    "priorities",
+    "results/10_exposure/summary.csv",
+    "How many people fall within each hotspot set?",
+    "The union should contain fewer people than the sum over hazards.",
+    "E=sum of population over unique retained centres",
+    "df.set_index('hazard').persons",
+    "Modelled people on observed support",
+    "Unobserved population remains missing. Observation dates differ from land cover and weather."
+  ],
+  [
+    "exposure",
+    "data/processed/coping_capacity/phase_iii/travel_proxy.parquet",
+    "Do mode-specific accessibility fields support capacity scoring?",
+    "Travel proxies alone cannot establish staffing or capacity.",
+    "T=median of valid minutes by mode",
+    "df.drop(columns='cell_id').median()",
+    "Median mapped minutes",
+    "No household-level deprivation score is warranted. Review the administrative source registry before further inference."
+  ],
+  [
+    "priorities",
+    "results/12_potential_risk/priority.parquet",
+    "Does the priority formulation alter the upper tail?",
+    "Compensatory addition may score imbalanced areas more highly.",
+    "P=rank(S) times mean of population and built ranks",
+    "df[['product','additive','people_only','built_only']].quantile(.9)",
+    "Upper-decile thresholds",
+    "Exposure partially shares built cover with flood screening. These indices omit vulnerability."
+  ],
+  [
+    "historical",
+    "results/13_validation/capture.csv",
+    "Do recorded presences concentrate in high-scoring areas?",
+    "Concentration above one indicates disproportionate capture under the selected background.",
+    "C=captured fraction divided by area fraction",
+    "df.query('q==0.9').set_index('source').concentration",
+    "Concentration at P90",
+    "Read block intervals and sampling caveats. Coverage, dates and terrain filters preclude independent accuracy claims."
+  ],
+  [
+    "sensitivity",
+    "results/14_sensitivity/ablation.csv",
+    "Which removals change the top decile most?",
+    "Driver groups may matter more than single correlated indicators.",
+    "J=intersection size divided by union size",
+    "df.groupby(['hazard','kind']).jaccard.min().nsmallest(12)",
+    "Lowest overlap by intervention",
+    "Omitted groups are stress tests and can violate the publication gate."
+  ],
+  [
+    "monte_carlo",
+    "results/15_uncertainty/convergence.csv",
+    "How fast does scenario agreement stabilise?",
+    "Successive batches should alter mean agreement less over time.",
+    "MAE=mean absolute change in cell agreement",
+    "df.set_index('n').mae",
+    "Agreement change",
+    "The scenario distribution describes selected methods. Global convergence can hide local instability."
+  ],
+  [
+    "robust",
+    "results/16_robust_hotspots/thresholds.csv",
+    "Where are hotspots persistent across scenarios?",
+    "Stronger agreement requirements should contract selected area.",
+    "F_i=sum of hotspot votes divided by number of scenarios",
+    "df.set_index('q').km2",
+    "Area by agreement requirement",
+    "The 80 percent convention is compared with neighbouring cutoffs. Areas outside joint support are unknown."
+  ],
+  [
+    "districts",
+    "results/17_administrative_assessment/district.csv",
+    "How stable are district comparisons across scenarios?",
+    "Rank intervals should reflect both configuration and available area.",
+    "H_d=hot area divided by comparable area",
+    "df.query(\"district!='Unassigned'\").set_index('district').share.sort_values()",
+    "District hotspot area shares",
+    "Compare coverage and scenario ranks before interpreting relative positions. Administrative scales change aggregation."
+  ],
+  [
+    "synthesis",
+    "results/18_publication/captions.csv",
+    "Can every publication figure be traced to an analytical step?",
+    "A reproducible synthesis needs linked source notebooks and evidence.",
+    "coverage=traceable figure records divided by figure count",
+    "df.groupby('source').size()",
+    "Figure count by notebook",
+    "Scope remains partial where essential evidence is unavailable. Use the experiment and blocker registers with the final report."
+  ]
+]

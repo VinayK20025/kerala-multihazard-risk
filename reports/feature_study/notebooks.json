@@ -1,0 +1,830 @@
+{
+  "01": {
+    "path": "notebooks/01_data_audit/01_repository_and_dataset_inventory.ipynb",
+    "sha256": "d02eb9c47a744f5f5cfa4d0b104344092b95e82c07c28f40cb422f423ca329d8",
+    "fingerprint": "76c78a04a21d3c6bed85f86a721852f2605fedcfe9a6b984cea5cca797bab333",
+    "exports": {
+      "results/18_publication/supplementary/NB01/diagnostic.csv": {
+        "sha256": "a598e4f37691095dc2c0a0caf3e2648af3fcde0eb0fafef0c2da95261411f3e8",
+        "bytes": 281
+      },
+      "results/18_publication/supplementary/NB01/diagnostic.png": {
+        "sha256": "64a252287ec6a6e05151f7c10e09bf59b1002be844003f50c5cd24225c968f79",
+        "bytes": 27904
+      },
+      "results/18_publication/supplementary/NB01/evidence.json": {
+        "sha256": "a1a4a524796df400f9e747628b63de36122c092f4feee82c92912d5ac5897de5",
+        "bytes": 339
+      }
+    },
+    "stage": "audit",
+    "source": "data/metadata/phase_iii/MASTER_DATASET_INVENTORY.csv",
+    "seconds": 13.669973100000789,
+    "completed": "2026-12-14T21:19:51.331040+00:00"
+  },
+  "02": {
+    "path": "notebooks/01_data_audit/02_spatial_framework_and_reference_grid.ipynb",
+    "sha256": "9fc664753cd46734b1bc504e1069c306b7c43928542626ecb54d1f9eb111e890",
+    "fingerprint": "da3ee3578412387bc6f1a72c13597b59eb172284a4836b7375f740a8584f79e7",
+    "exports": {
+      "results/18_publication/supplementary/NB02/diagnostic.csv": {
+        "sha256": "8676f0fc7b6b843ca23221e89a62a406db9b5523ce6daeb55764b157b32aed32",
+        "bytes": 372
+      },
+      "results/18_publication/supplementary/NB02/diagnostic.png": {
+        "sha256": "79b34274fa7b59db5a9ca01bfbe7bf84f80375421914c28e6fb825403d80a802",
+        "bytes": 42270
+      },
+      "results/18_publication/supplementary/NB02/evidence.json": {
+        "sha256": "1428a277cdea9bed09c3dda86e5db9fe697f11f350e126d0fdeb0f47d1e2d8b1",
+        "bytes": 373
+      }
+    },
+    "stage": "audit",
+    "source": "data/processed/reference/phase_ii_grid_index_250m.parquet",
+    "seconds": 13.2544510000007,
+    "completed": "2026-12-14T21:20:04.638805+00:00"
+  },
+  "03": {
+    "path": "notebooks/01_data_audit/03_temporal_and_spatial_support_audit.ipynb",
+    "sha256": "1c0d9078590d142e1b8294f756dfae7cd93f9894fe381f7ff33bc49272a39f60",
+    "fingerprint": "5c79e8016cd2cd8e017316852a90385fca756e4569adb0da811d82306e57196b",
+    "exports": {
+      "results/18_publication/supplementary/NB03/diagnostic.csv": {
+        "sha256": "f52dfb543095371969012df0c40a172da786ac1c1830b064ebd533b9ca854b14",
+        "bytes": 77
+      },
+      "results/18_publication/supplementary/NB03/diagnostic.png": {
+        "sha256": "780f6e558887f1f26c9c5b7d64bc26f4126fc7aafad3ec74df26df7da52d57f0",
+        "bytes": 22858
+      },
+      "results/18_publication/supplementary/NB03/evidence.json": {
+        "sha256": "33fd53f963b2816478ef8899695a407bcb51b0cbad0c8defa5c7116abb95af67",
+        "bytes": 356
+      }
+    },
+    "stage": "climate",
+    "source": "data/derived/phase_iii/climate/precipitation/domain.csv",
+    "seconds": 15.306658899997274,
+    "completed": "2026-12-14T21:20:19.975860+00:00"
+  },
+  "04": {
+    "path": "notebooks/01_data_audit/04_missing_data_and_imputation.ipynb",
+    "sha256": "bdcac8a37fa8d214fc41644bd73d4a17592bf249f34caf1f0981b8f322cc9608",
+    "fingerprint": "ef02d8e4060b2bb5dea86619f66f905f0f5d70fe743df39ff74ae3511a2c031f",
+    "exports": {
+      "results/18_publication/supplementary/NB04/diagnostic.csv": {
+        "sha256": "8693bd57a24613e1c188fdfd4a910d028e69259a17eca8568954b8a1b891f458",
+        "bytes": 374
+      },
+      "results/18_publication/supplementary/NB04/diagnostic.png": {
+        "sha256": "c2fd9c3dfe4a3611eb745c42cf63cf19292f8cc8ecbc32b5a0b07533613b1d08",
+        "bytes": 45467
+      },
+      "results/18_publication/supplementary/NB04/evidence.json": {
+        "sha256": "2331f885b09ecb8e999e4097d4c6668165d5b1b402cd758a0b750ef7bfefd1a0",
+        "bytes": 346
+      }
+    },
+    "stage": "imputation",
+    "source": "data/derived/phase_iii/imputation/validation.csv",
+    "seconds": 13.807949399997597,
+    "completed": "2026-12-14T21:20:33.810910+00:00"
+  },
+  "05": {
+    "path": "notebooks/02_feature_engineering/05_terrain_and_geomorphological_features.ipynb",
+    "sha256": "0f4d4442f860d0227b9903e8d18c283f12d165d3c5a2a9c56e737b5b159bb3b6",
+    "fingerprint": "8961996d633478a79a63a06a6c6feb79d508988e35ab574b9ff519d22e5024fd",
+    "exports": {
+      "results/18_publication/supplementary/NB05/diagnostic.csv": {
+        "sha256": "416ca251705e16dce035c8260e07c03d061496f08cb84a9bc6fb79bb1fdf65c5",
+        "bytes": 143
+      },
+      "results/18_publication/supplementary/NB05/diagnostic.png": {
+        "sha256": "ef7f2f8a8f5b345fa7ac807f0f6226a78a017dba968f54e99839fc5f92c45b6e",
+        "bytes": 18211
+      },
+      "results/18_publication/supplementary/NB05/evidence.json": {
+        "sha256": "e6b8168282c1fc3ab1da406f8df08b82c1e31309394ae44f2828acbca8c78ebf",
+        "bytes": 342
+      }
+    },
+    "stage": "terrain",
+    "source": "data/derived/phase_iii/terrain/features.parquet",
+    "seconds": 16.295179000000644,
+    "completed": "2026-12-14T21:20:50.211127+00:00"
+  },
+  "06": {
+    "path": "notebooks/02_feature_engineering/06_hydrological_and_drainage_features.ipynb",
+    "sha256": "0ece26222032c1cbfe773ff1f27e35fae8fbda84319b72a24f21957786d87442",
+    "fingerprint": "6cdb77771f0632eb4b7627bc6cd7061ef1d723da9216d45af7f3e602f346caf4",
+    "exports": {
+      "results/18_publication/supplementary/NB06/diagnostic.csv": {
+        "sha256": "bb63e4d79bad2965517ecd272a99143727b085bd25a5001114bb54d59ae45a15",
+        "bytes": 91
+      },
+      "results/18_publication/supplementary/NB06/diagnostic.png": {
+        "sha256": "996c92fc617dd265b8ce8904c696c6c8eaa9ec0582e478df0085c6f1cb3bf4f2",
+        "bytes": 14261
+      },
+      "results/18_publication/supplementary/NB06/evidence.json": {
+        "sha256": "3cb3cf9e27476df3440033b8ceaaa7cbf0718412d063741dd5286db84df89b88",
+        "bytes": 337
+      }
+    },
+    "stage": "hydrology",
+    "source": "data/derived/phase_iii/hydrology/thresholds.csv",
+    "seconds": 15.25591379999969,
+    "completed": "2026-12-14T21:21:05.502424+00:00"
+  },
+  "07": {
+    "path": "notebooks/02_feature_engineering/07_rainfall_climatology_and_extremes.ipynb",
+    "sha256": "fc977bf9c4f16f1518ca77eccc59fca048b26901c9accfca6c65de8e868cde3c",
+    "fingerprint": "431ea8436c4d6dfe6b96d2eb6730a09236eeac17c7c38d8571cb59aae0865b8c",
+    "exports": {
+      "results/18_publication/supplementary/NB07/diagnostic.csv": {
+        "sha256": "55993ff3dd9db19f8dbc5d4fd0153de262ae2f40adb66af448fda1486c9b6964",
+        "bytes": 161
+      },
+      "results/18_publication/supplementary/NB07/diagnostic.png": {
+        "sha256": "a5f549246b6dc95f4060072f327e58861271cc4f16ca459499330529c9ffe37e",
+        "bytes": 20677
+      },
+      "results/18_publication/supplementary/NB07/evidence.json": {
+        "sha256": "04e5dbf701075f37298eb42fe4ca8988c56ddbd0a2a1ae4df21dca3ebeeff21e",
+        "bytes": 354
+      }
+    },
+    "stage": "climate",
+    "source": "data/derived/phase_iii/climate/precipitation/annual.parquet",
+    "seconds": 13.656407800001034,
+    "completed": "2026-12-14T21:21:19.184752+00:00"
+  },
+  "08": {
+    "path": "notebooks/02_feature_engineering/08_atmospheric_and_drought_features.ipynb",
+    "sha256": "1813842344fa98c41375a744136a21a6319e0475f5d7af3f0d2fd26bf7aef08f",
+    "fingerprint": "69671bc80e828d2958e42cb880d4138e15d4eb4a22d0e101ecd8a3922bb96a6c",
+    "exports": {
+      "results/18_publication/supplementary/NB08/diagnostic.csv": {
+        "sha256": "ba91823efe451b78c7fec64272d5efe07dc1c7e06b4e65faedd36b7a10fb6949",
+        "bytes": 236
+      },
+      "results/18_publication/supplementary/NB08/diagnostic.png": {
+        "sha256": "b430164a347817edde3eb6fdad9b36788e5ec0fdd88b7ef07852f2959df06922",
+        "bytes": 30111
+      },
+      "results/18_publication/supplementary/NB08/evidence.json": {
+        "sha256": "c6ca4b2cb018ee37122bb5bd1f5f3b2d101962e7fd7197b616759e58bb3a2c99",
+        "bytes": 335
+      }
+    },
+    "stage": "drought",
+    "source": "data/derived/phase_iii/drought/periods.csv",
+    "seconds": 13.687071399999695,
+    "completed": "2026-12-14T21:21:32.902767+00:00"
+  },
+  "09": {
+    "path": "notebooks/02_feature_engineering/09_landcover_and_vegetation_features.ipynb",
+    "sha256": "cc2bc01b89778368e6bbf4370db4a5ea07916eb2e8876081400ecabf0be55220",
+    "fingerprint": "37954d7cd0ae06a3214cf3d0507a07327de14bd7fc3b4bf7fb1c4070d3a22ab1",
+    "exports": {
+      "results/18_publication/supplementary/NB09/diagnostic.csv": {
+        "sha256": "60d6d57b95ca40fb49ce329e341444aeceab0946f7b431dbaa30852cfa517982",
+        "bytes": 95
+      },
+      "results/18_publication/supplementary/NB09/diagnostic.png": {
+        "sha256": "e3155b77baec6c2a8cbd688cd7e41269014ef24c7065dffbc52dfe00707ce19a",
+        "bytes": 15247
+      },
+      "results/18_publication/supplementary/NB09/evidence.json": {
+        "sha256": "4abdc692eec2a922f6d31a4a455b37a05e8a1568d320a62502c4bc2334c97d7b",
+        "bytes": 349
+      }
+    },
+    "stage": "vegetation",
+    "source": "data/derived/phase_iii/landcover/features.parquet",
+    "seconds": 14.295937599999888,
+    "completed": "2026-12-14T21:21:47.244646+00:00"
+  },
+  "10": {
+    "path": "notebooks/02_feature_engineering/10_soil_geology_and_lithology.ipynb",
+    "sha256": "cd399042b06890902696ed72a7a07a93d95ab0a38cd27ae047e2a5a2abe2537d",
+    "fingerprint": "c09914afd0b60d90ad89e18289712cb186d69be611b833dd10b02c14271a511f",
+    "exports": {
+      "results/18_publication/supplementary/NB10/diagnostic.csv": {
+        "sha256": "b2db659762f341f85cd09a13512da66068d21e8d2fa8365e3716affa49987822",
+        "bytes": 32
+      },
+      "results/18_publication/supplementary/NB10/diagnostic.png": {
+        "sha256": "f7e954046771318e91dcc49343c9f1b4213c90211d75b006cbb3a954e2bfa573",
+        "bytes": 13190
+      },
+      "results/18_publication/supplementary/NB10/evidence.json": {
+        "sha256": "e6a416b8ac483ebcd23306a1dff9e52c317395104f006bcd75d87082f5ddd1e9",
+        "bytes": 340
+      }
+    },
+    "stage": "soil",
+    "source": "data/derived/phase_iii/soil/features.parquet",
+    "seconds": 13.948648199999298,
+    "completed": "2026-12-14T21:22:01.226424+00:00"
+  },
+  "11": {
+    "path": "notebooks/02_feature_engineering/11_coastal_morphology_and_shoreline_change.ipynb",
+    "sha256": "49d2e552a7c9a6b4ad56eded149ace7f1c89a819aedb8ddbb0de3bea9044a6c0",
+    "fingerprint": "993ba2bd67bc15438e51bcf43c481ac6cb179b052a39a13036b7d46a91d374ce",
+    "exports": {
+      "results/18_publication/supplementary/NB11/diagnostic.csv": {
+        "sha256": "150a05b9f5d2825069255b26fefa2967ad2da491a4a8fcd7fb9776994693e77b",
+        "bytes": 153
+      },
+      "results/18_publication/supplementary/NB11/diagnostic.png": {
+        "sha256": "1e732bd02338d4f967d469c7f85a0f4c95b825ed1c6be6cf8999aaddf47c67f8",
+        "bytes": 27060
+      },
+      "results/18_publication/supplementary/NB11/evidence.json": {
+        "sha256": "6dce154447166a8bdfc74439293fed8507949874f96edfb9ba326a000141cbc4",
+        "bytes": 362
+      }
+    },
+    "stage": "synthesis",
+    "source": "data/derived/phase_iii/shoreline/atlas_transects.parquet",
+    "seconds": 13.783208499997272,
+    "completed": "2026-12-15T00:35:58.814442+00:00"
+  },
+  "12": {
+    "path": "notebooks/02_feature_engineering/12_storm_and_fire_weather_features.ipynb",
+    "sha256": "acf5b4b3b05d120c902591863eac14c45d13c4486ca9f76005e21d13883f0ec4",
+    "fingerprint": "5fc6307cb242468ebe6f365dd088a81640e02cf85896f3faff5677a12e94afa8",
+    "exports": {
+      "results/18_publication/supplementary/NB12/diagnostic.csv": {
+        "sha256": "948a942ce749b6bf05ce849d9b8972aca9c01edcbede306c4ea9a7d752a9a590",
+        "bytes": 100
+      },
+      "results/18_publication/supplementary/NB12/diagnostic.png": {
+        "sha256": "28d70647ceffb9d8ea9165b3955f4e98be1fde3dd3fe85c51d2073c25d94db25",
+        "bytes": 22551
+      },
+      "results/18_publication/supplementary/NB12/evidence.json": {
+        "sha256": "7d6ce3b4e8d55231801c25f19781bbfb5dbd2479d0fa2fbc3442066d80eee023",
+        "bytes": 353
+      }
+    },
+    "stage": "wildfire",
+    "source": "data/processed/validation/phase_iii/burn_quality.csv",
+    "seconds": 13.705654900000809,
+    "completed": "2026-12-14T21:22:28.951065+00:00"
+  },
+  "13": {
+    "path": "notebooks/03_methodological_foundations/13_master_feature_store_and_hazard_domains.ipynb",
+    "sha256": "3eda491d4ea75134a38bc225038cf684275aa2f790d2fca9dc42ea045300c7d7",
+    "fingerprint": "99ba25725b643286d8bf8b10dbdc1e1137490ae0b399e5223a00c57fc5afa18a",
+    "exports": {
+      "results/18_publication/supplementary/NB13/diagnostic.csv": {
+        "sha256": "6d801ded33ff362fed7ddd203d25a29e48d56884906c2a09f2889aab821a283f",
+        "bytes": 153
+      },
+      "results/18_publication/supplementary/NB13/diagnostic.png": {
+        "sha256": "951b90cda1bebf2acc7c4724b4bc4bd8d2bc57953b3aaa746d5acff2ffae6b6e",
+        "bytes": 19355
+      },
+      "results/18_publication/supplementary/NB13/evidence.json": {
+        "sha256": "f28070847f8bcdfd2f39208ae573b806e5c4e23681800a9ca3e661c7d1b22733",
+        "bytes": 367
+      }
+    },
+    "stage": "feature_store",
+    "source": "data/processed/feature_store/phase_iii/MASTER_FEATURE_STORE_250M.parquet",
+    "seconds": 15.166880699998728,
+    "completed": "2026-12-14T21:22:44.370145+00:00"
+  },
+  "14": {
+    "path": "notebooks/03_methodological_foundations/14_feature_redundancy_and_dimensionality.ipynb",
+    "sha256": "42d8a3fdfa2e4a57584646f4d0bf4a0ca5742d0369a41b05fde256bd3a516e0f",
+    "fingerprint": "cb9c53992c2f14f9dca5c08cf7ce2e2ff15666c852355d9cef07738cafed2760",
+    "exports": {
+      "results/18_publication/supplementary/NB14/diagnostic.csv": {
+        "sha256": "6fbc84fe17facee9f5d0c9ce3c6aa167bb3b8c27b4fcf064b45266f3ed17ac39",
+        "bytes": 161
+      },
+      "results/18_publication/supplementary/NB14/diagnostic.png": {
+        "sha256": "3160d8c3df710e75746b247d5630594354146197db16ae8da6c5f5a41348dd21",
+        "bytes": 18480
+      },
+      "results/18_publication/supplementary/NB14/evidence.json": {
+        "sha256": "f239617ac788382187affdcef72754779fa0753cda427c43dd1961e2397c5196",
+        "bytes": 345
+      }
+    },
+    "stage": "diagnostics",
+    "source": "data/derived/phase_iii/feature_diagnostics/summary.csv",
+    "seconds": 13.838125300000684,
+    "completed": "2026-12-14T21:22:58.240857+00:00"
+  },
+  "15": {
+    "path": "notebooks/03_methodological_foundations/15_normalisation_and_fuzzy_membership.ipynb",
+    "sha256": "fcb01292849fd73563e77ba8b7147cb0fce4cebb37f45b74082675f08a9af2ec",
+    "fingerprint": "9201cc94ff5bdf7be91241571ece0a69cdce4399f50f33127e659a60d9c1dc4a",
+    "exports": {
+      "results/18_publication/supplementary/NB15/diagnostic.csv": {
+        "sha256": "d01cd7f39d94f391624000f7b60a413e4fc5f55fdfdc0c5c16892f36daa5465a",
+        "bytes": 431
+      },
+      "results/18_publication/supplementary/NB15/diagnostic.png": {
+        "sha256": "d719a9a3143b8974f797146ab9461ac01f0f4a2e62803e9003884c609cece472",
+        "bytes": 67000
+      },
+      "results/18_publication/supplementary/NB15/evidence.json": {
+        "sha256": "0bf71dcc9b8c9bc8f2ce723e946dc2c114069af865aceb72e3888564c8535749",
+        "bytes": 339
+      }
+    },
+    "stage": "membership",
+    "source": "data/derived/phase_iii/fuzzy_membership/register.csv",
+    "seconds": 12.840647599998192,
+    "completed": "2026-12-14T21:23:11.111375+00:00"
+  },
+  "16": {
+    "path": "notebooks/03_methodological_foundations/16_mcda_and_feature_weighting.ipynb",
+    "sha256": "6e915017d62c9749de339d4a0e4da9698c2250ddd9f82de5e2802c4ca19baabc",
+    "fingerprint": "2ffb1ad30ef5667a1b025974aee432aeb2a94c87d9158bd3e704adb9064dae4c",
+    "exports": {
+      "results/18_publication/supplementary/NB16/diagnostic.csv": {
+        "sha256": "b7ddb8a7edcb71364fbcd200d2876b19de3d42e65d8309fd9b0cfce683cc2429",
+        "bytes": 469
+      },
+      "results/18_publication/supplementary/NB16/diagnostic.png": {
+        "sha256": "c1b18c125c2388dbffdde947cc9eb154640fade883502662cef7c6dd2421bfe3",
+        "bytes": 49519
+      },
+      "results/18_publication/supplementary/NB16/evidence.json": {
+        "sha256": "64171ac9adc96c17d1908da2d35f083579c090e14e95ed0310fa3f67731e69dd",
+        "bytes": 347
+      }
+    },
+    "stage": "reports",
+    "source": "data/processed/mcda_inputs/phase_iii/weights.csv",
+    "seconds": 13.68279419999817,
+    "completed": "2026-12-14T21:23:24.827545+00:00"
+  },
+  "17": {
+    "path": "notebooks/04_individual_hazards/17_inland_flood_susceptibility.ipynb",
+    "sha256": "81eca10d6b918d0008bf1b3241a0008888d28591e378bb1a2f71a568c57a4337",
+    "fingerprint": "afc03c00149dfb50ccbfec6cb6859d037e2290a81dc39a957970fe183697a6f8",
+    "exports": {
+      "results/18_publication/supplementary/NB17/diagnostic.csv": {
+        "sha256": "95a6e5ef2bcd9ebd71494b44892d9e1493f7d01860d64cb8fa0aa7555ef26c99",
+        "bytes": 213
+      },
+      "results/18_publication/supplementary/NB17/diagnostic.png": {
+        "sha256": "b818ab8c4476db7b2c989e4de88f211ebf559748833e27151ec7aa0e3684a5e5",
+        "bytes": 22593
+      },
+      "results/18_publication/supplementary/NB17/evidence.json": {
+        "sha256": "933ea8bec5c7575507475c25d58ded5dddd59f2275ce940d2776185456f2ab58",
+        "bytes": 355
+      }
+    },
+    "stage": "individual",
+    "source": "results/05_individual_hazards/flood/scores.parquet",
+    "seconds": 12.714730200001213,
+    "completed": "2026-12-14T21:23:37.602471+00:00"
+  },
+  "18": {
+    "path": "notebooks/04_individual_hazards/18_landslide_susceptibility.ipynb",
+    "sha256": "5d70a4393d25d69215ab897c416ff58aa20025e4ec2404bd2033a520275b66f1",
+    "fingerprint": "8db1fb3166c9cc8a8f6299e2cc21ad7136b93be04af5c454059c26e0bfd50408",
+    "exports": {
+      "results/18_publication/supplementary/NB18/diagnostic.csv": {
+        "sha256": "292ba8476419aa205927a47d6c5ff5138b299d13c8896715f0efd9926a524ea2",
+        "bytes": 208
+      },
+      "results/18_publication/supplementary/NB18/diagnostic.png": {
+        "sha256": "72d3e3c7f07db3fe28c54b034afcfaece83cf77e03f7e44df45c54c79669df81",
+        "bytes": 22821
+      },
+      "results/18_publication/supplementary/NB18/evidence.json": {
+        "sha256": "658dfeab465336e4c24ef711fb3e6cfb430254c2675359e4243e6b91cf3cb626",
+        "bytes": 359
+      }
+    },
+    "stage": "individual",
+    "source": "results/05_individual_hazards/landslide/scores.parquet",
+    "seconds": 12.300922200000059,
+    "completed": "2026-12-14T21:23:49.973947+00:00"
+  },
+  "19": {
+    "path": "notebooks/04_individual_hazards/19_coastal_inundation_susceptibility.ipynb",
+    "sha256": "621834f50761b21d873f85d1f70857e714ff89e15dfefd4bd6b7385239f72bbf",
+    "fingerprint": "65616ca69acf14cdf753b085783afc9b29e38215b256c0a5d9632c661a4c3bcb",
+    "exports": {
+      "results/18_publication/supplementary/NB19/diagnostic.csv": {
+        "sha256": "7608cbb4a345f6111d0fe18ab2bb4475227f4ecd8f601ce7d36e2654b5fa5420",
+        "bytes": 211
+      },
+      "results/18_publication/supplementary/NB19/diagnostic.png": {
+        "sha256": "5ca72a549dd1cf97c8a4f914a3236202bb5ee04f74bc210cbc9b35e47e9944ec",
+        "bytes": 22904
+      },
+      "results/18_publication/supplementary/NB19/evidence.json": {
+        "sha256": "2a2c5167387be3ba87d9c93324bead625bd4ddc555f7fcc5c87beeac75eaef38",
+        "bytes": 363
+      }
+    },
+    "stage": "individual",
+    "source": "results/05_individual_hazards/coastal_flood/scores.parquet",
+    "seconds": 11.807404399998632,
+    "completed": "2026-12-14T21:24:01.809529+00:00"
+  },
+  "20": {
+    "path": "notebooks/04_individual_hazards/20_coastal_erosion_susceptibility.ipynb",
+    "sha256": "31b93098fdaef6b4fcfaf67a4468c59a9fa0a32430613ad885f636b225ca2cd4",
+    "fingerprint": "db7799fcb03f28658e4fcb73f6cb76f279bb39712b2f01974cbab8b56231b16d",
+    "exports": {
+      "results/18_publication/supplementary/NB20/diagnostic.csv": {
+        "sha256": "663b03fe5aa9f5d2b92d7acc0193343204fbdec9d0dc91ac67b0986f016df52e",
+        "bytes": 81
+      },
+      "results/18_publication/supplementary/NB20/diagnostic.png": {
+        "sha256": "ad61004a3e2140c2e946d7e1907085b5ea88c5749bd611f63d6479c0e1cdb259",
+        "bytes": 20160
+      },
+      "results/18_publication/supplementary/NB20/evidence.json": {
+        "sha256": "8a3ed56d2b74a22f92f4406351fe996aae8502fb33a023baf34596e8a1fa3572",
+        "bytes": 376
+      }
+    },
+    "stage": "individual",
+    "source": "data/processed/hazards/phase_iii/coastal_erosion/process_groups.parquet",
+    "seconds": 10.14608820000285,
+    "completed": "2026-12-15T00:36:09.303152+00:00"
+  },
+  "21": {
+    "path": "notebooks/04_individual_hazards/21_drought_susceptibility.ipynb",
+    "sha256": "ec089300c2e7036d1d073483ea103e085f6e606836349525195fb32a389c9c7a",
+    "fingerprint": "3eef48ee82ab73f4b74d9035119df00a0084dd99d2995ebce2be0642c46639e4",
+    "exports": {
+      "results/18_publication/supplementary/NB21/diagnostic.csv": {
+        "sha256": "123a28572b12d6d10832218d1c13d57b50e3631ba3a3831947346d4e2913084d",
+        "bytes": 210
+      },
+      "results/18_publication/supplementary/NB21/diagnostic.png": {
+        "sha256": "43f0c7bae7ee60c1cd490011edf40b7181ed72df0f516861c149d78895314742",
+        "bytes": 23363
+      },
+      "results/18_publication/supplementary/NB21/evidence.json": {
+        "sha256": "286140b1dbb6a69491b9d1387ee4d5d1bd17f88e3328ce421e9d57dd5d336249",
+        "bytes": 357
+      }
+    },
+    "stage": "individual",
+    "source": "results/05_individual_hazards/drought/scores.parquet",
+    "seconds": 13.375509900000907,
+    "completed": "2026-12-14T21:24:27.200283+00:00"
+  },
+  "22": {
+    "path": "notebooks/04_individual_hazards/22_wildfire_susceptibility.ipynb",
+    "sha256": "4b45c9164d9d8b3ec22f4ceaf0a0dea1c50be3e1830392007b0769f2fe00d638",
+    "fingerprint": "bad3ccb6f2476e486b27b54ee6cc39ba019ecebe74bee95c0611d2d74f09f6a3",
+    "exports": {
+      "results/18_publication/supplementary/NB22/diagnostic.csv": {
+        "sha256": "741d7956961839547c98b1e591a302a8ecac316ca2ce891a2f6e57c7036d4e2b",
+        "bytes": 212
+      },
+      "results/18_publication/supplementary/NB22/diagnostic.png": {
+        "sha256": "71ea388da006e58d3740a5e10eb2df4614abfcc893a260c5d1700cd19b95a714",
+        "bytes": 22896
+      },
+      "results/18_publication/supplementary/NB22/evidence.json": {
+        "sha256": "93d59c15feeb244325c805d3c459a54c7d45675a32b37951c5861e2d8cd5eb58",
+        "bytes": 358
+      }
+    },
+    "stage": "individual",
+    "source": "results/05_individual_hazards/wildfire/scores.parquet",
+    "seconds": 13.379630499999621,
+    "completed": "2026-12-14T21:24:40.638300+00:00"
+  },
+  "23": {
+    "path": "notebooks/05_multi_hazard/23_multi_hazard_aggregation.ipynb",
+    "sha256": "b5edffa9fb95576dd43cbfb969701f15397935c9a0a295bddfedb711779e9d68",
+    "fingerprint": "e360eb48d85c1d9e12a30b59db4de1ddf30b550d30b1736d25320845b9672b79",
+    "exports": {
+      "results/18_publication/supplementary/NB23/diagnostic.csv": {
+        "sha256": "96680ab64d96e1334626e61474bfcb19a8a26942d35a950b36277a9ce8716ecd",
+        "bytes": 259
+      },
+      "results/18_publication/supplementary/NB23/diagnostic.png": {
+        "sha256": "b2e4ea25ddc22a53c4da2dacdcbc13cf7b5a5737543beba8fbc1798e9759a477",
+        "bytes": 34815
+      },
+      "results/18_publication/supplementary/NB23/evidence.json": {
+        "sha256": "68a91d33bbcff2795092597d9c629d3f592af120a8a1c0a4b82d993dbb5f815c",
+        "bytes": 337
+      }
+    },
+    "stage": "aggregate",
+    "source": "results/06_multi_hazard/aggregation.csv",
+    "seconds": 13.230140899999242,
+    "completed": "2026-12-14T21:24:53.894623+00:00"
+  },
+  "24": {
+    "path": "notebooks/05_multi_hazard/24_hazard_richness_diversity_and_overlap.ipynb",
+    "sha256": "879444f6a23c9fa8dc6880ddf65b8182687107b5da1f5377201b195e02111e02",
+    "fingerprint": "4e0fdb4f963f367a385a3c7f3cc5b9cbfe16544503a22d5303f49b8762d540ed",
+    "exports": {
+      "results/18_publication/supplementary/NB24/diagnostic.csv": {
+        "sha256": "05e3b2883ba29c439f9df6797a27d32b80660a5551f73a82c5faa0e1e1a63103",
+        "bytes": 400
+      },
+      "results/18_publication/supplementary/NB24/diagnostic.png": {
+        "sha256": "68c59d5e41f287d0a958dee578aa3de646118bb382d7d212a1253c2197a2647b",
+        "bytes": 38693
+      },
+      "results/18_publication/supplementary/NB24/evidence.json": {
+        "sha256": "1098593fe6098371987c51e868af3bbd7f06375e1b2ed4f5b84a2f295bb80ae3",
+        "bytes": 321
+      }
+    },
+    "stage": "aggregate",
+    "source": "results/07_hazard_overlap/overlap.csv",
+    "seconds": 11.670487100000173,
+    "completed": "2026-12-14T21:25:05.589682+00:00"
+  },
+  "25": {
+    "path": "notebooks/05_multi_hazard/25_unsupervised_hotspot_typologies.ipynb",
+    "sha256": "8e4fd00000015bab5c074f4c7be0ba0a23ff358ce181d829eec1a67ac5d8b83c",
+    "fingerprint": "213d6c389972e6badf270c62b67422cf72353d9010af9f647e53dd2cc1bd79db",
+    "exports": {
+      "results/18_publication/supplementary/NB25/diagnostic.csv": {
+        "sha256": "03ae969c2216b31ab5a13a643eda2a033901a37ece81f9764cded5857cf7c888",
+        "bytes": 68
+      },
+      "results/18_publication/supplementary/NB25/diagnostic.png": {
+        "sha256": "b97db17dd9578183724aaaf17cf8d2ad251710f39613fd773c83c1d459399a17",
+        "bytes": 11519
+      },
+      "results/18_publication/supplementary/NB25/evidence.json": {
+        "sha256": "9e9c5fbcd81a5802170c5b893ea2019779e1e1fa678a0c4fcddd8b78c74fc216",
+        "bytes": 323
+      }
+    },
+    "stage": "typology",
+    "source": "results/09_hotspot_typologies/trials.csv",
+    "seconds": 12.049750599999243,
+    "completed": "2026-12-14T21:25:17.672807+00:00"
+  },
+  "26": {
+    "path": "notebooks/05_multi_hazard/26_spatial_autocorrelation_and_hotspots.ipynb",
+    "sha256": "197d9285474814c27235047c531e3aaa46a2806dcd77ae897f0393e6fbff4ace",
+    "fingerprint": "800339a6ae9fb6c7b2fda722b4f6c77dd325a65c055e0924d945fd56fe467563",
+    "exports": {
+      "results/18_publication/supplementary/NB26/diagnostic.csv": {
+        "sha256": "305779c17d91cde512a61998641ef363a327f00e5adb2e9047c9da86d8954fd9",
+        "bytes": 119
+      },
+      "results/18_publication/supplementary/NB26/diagnostic.png": {
+        "sha256": "f1e29ca9d795cc8e3ecaed508e0d36c1f1748145319d717cc34353624708bebc",
+        "bytes": 14997
+      },
+      "results/18_publication/supplementary/NB26/evidence.json": {
+        "sha256": "5342a226c19123db0769b0db08c6d3ba38a9065c2038f18200f4743c632e2b09",
+        "bytes": 321
+      }
+    },
+    "stage": "spatial",
+    "source": "results/08_spatial_statistics/global.csv",
+    "seconds": 13.634357099999761,
+    "completed": "2026-12-14T21:25:31.338150+00:00"
+  },
+  "27": {
+    "path": "notebooks/05_multi_hazard/27_hotspot_patches_and_spatial_persistence.ipynb",
+    "sha256": "a0bd40d048fb68d13f9f658ccaf3aaf1eec562d25af4990e426b641173fa76d1",
+    "fingerprint": "4a1050ce204c12e23825b18162228a8b443b2e02b285b373b19321c9a1f695d9",
+    "exports": {
+      "results/18_publication/supplementary/NB27/diagnostic.csv": {
+        "sha256": "4b0782fc5ba5b6e321ad6704e7e8c8115c095da4758579b68c0ede184ff6f45a",
+        "bytes": 106
+      },
+      "results/18_publication/supplementary/NB27/diagnostic.png": {
+        "sha256": "da1596a3f9985c06fe623309e9e8a12bbc107015e2c61d861c36c9724160ffbe",
+        "bytes": 17156
+      },
+      "results/18_publication/supplementary/NB27/evidence.json": {
+        "sha256": "f165c0a6488fd178b9cfd9443d762153431c196871af942a0986c2077f176330",
+        "bytes": 370
+      }
+    },
+    "stage": "patches",
+    "source": "results/08_spatial_statistics/patches/size_sensitivity.csv",
+    "seconds": 13.480510100001993,
+    "completed": "2026-12-14T21:25:44.851817+00:00"
+  },
+  "28": {
+    "path": "notebooks/06_exposure_and_risk/28_population_and_infrastructure_exposure.ipynb",
+    "sha256": "17361d25cb7c118275cb78e2f286d3284eccfdc01a03ce2cca255c73c3f852f7",
+    "fingerprint": "433fb33fae77644033f4df2db2391301147fec660edd48caa7992eaacae91e90",
+    "exports": {
+      "results/18_publication/supplementary/NB28/diagnostic.csv": {
+        "sha256": "cfc95d1d422808d9d0e0b4df8a785ba775d608024f5623cdd29543aceabbacdf",
+        "bytes": 279
+      },
+      "results/18_publication/supplementary/NB28/diagnostic.png": {
+        "sha256": "0860d3a034f783d688faa9f798a117ac0871b939e9b2b8dd9b8d38b6c85932dc",
+        "bytes": 28310
+      },
+      "results/18_publication/supplementary/NB28/evidence.json": {
+        "sha256": "295cf9ab3b0facddef7f24de354067c3e59b8893b0f736c255a570e95e2be699",
+        "bytes": 336
+      }
+    },
+    "stage": "priorities",
+    "source": "results/10_exposure/summary.csv",
+    "seconds": 11.350553600001149,
+    "completed": "2026-12-14T21:25:56.229365+00:00"
+  },
+  "29": {
+    "path": "notebooks/06_exposure_and_risk/29_vulnerability_and_coping_capacity.ipynb",
+    "sha256": "37b8c391f7cd8f74454b51fead447ba929967942d6c92be48b80c3793860dfb6",
+    "fingerprint": "4ff15a2a312ece769f7af8958c5543d9f25ba9ad14593171a5f35f2db3d572c3",
+    "exports": {
+      "results/18_publication/supplementary/NB29/diagnostic.csv": {
+        "sha256": "067ed92db2024c1898e39b054a040eac11cbd87b6e6da185921b7276496ce80a",
+        "bytes": 75
+      },
+      "results/18_publication/supplementary/NB29/diagnostic.png": {
+        "sha256": "accd8b5b4d695984c680e41ca82094c17c3a0228a3f2e9d03db1d0b2fe8f5764",
+        "bytes": 14969
+      },
+      "results/18_publication/supplementary/NB29/evidence.json": {
+        "sha256": "a942f4d82bd2aa2cc8f095fb0b1286f4838f04cbf61fc778416e1a5231591e74",
+        "bytes": 355
+      }
+    },
+    "stage": "exposure",
+    "source": "data/processed/coping_capacity/phase_iii/travel_proxy.parquet",
+    "seconds": 10.941910199999256,
+    "completed": "2026-12-14T21:26:07.201850+00:00"
+  },
+  "30": {
+    "path": "notebooks/06_exposure_and_risk/30_potential_risk_hotspot_prioritisation.ipynb",
+    "sha256": "07afc47dbb636960421e940b0177fd81446054da535ec35404681f08c1412090",
+    "fingerprint": "2a278b25c07f68aef01e0877a92907475e933217495254531718d39e318b113c",
+    "exports": {
+      "results/18_publication/supplementary/NB30/diagnostic.csv": {
+        "sha256": "99242a0a36171e28ef83f06057612bd56b19ca3f52baa56da5d3681ac1ee10fd",
+        "bytes": 135
+      },
+      "results/18_publication/supplementary/NB30/diagnostic.png": {
+        "sha256": "c13671794d1245b54f4aa4416da50ccc20ac316fab535a481238118d18e4388a",
+        "bytes": 17504
+      },
+      "results/18_publication/supplementary/NB30/evidence.json": {
+        "sha256": "6646a577bbbb097cf571c319945f37312a0ca948600c08c019de616c174487ba",
+        "bytes": 340
+      }
+    },
+    "stage": "priorities",
+    "source": "results/12_potential_risk/priority.parquet",
+    "seconds": 10.562399399997958,
+    "completed": "2026-12-14T21:26:17.812760+00:00"
+  },
+  "31": {
+    "path": "notebooks/07_validation_and_uncertainty/31_independent_historical_evaluation.ipynb",
+    "sha256": "520741fa3d15e7707a4def6284a23d81b8a84b31720c8f09632a4b6f0369c278",
+    "fingerprint": "be5f03618d8faa2c038041dc7d1f3e7f8c6a36e8a3fa19a3406f6a8afbda96ce",
+    "exports": {
+      "results/18_publication/supplementary/NB31/diagnostic.csv": {
+        "sha256": "a8902fb2a2e90a2b042efd1f4b3a4bdff8adbcbb94785a110608e0b1ef762823",
+        "bytes": 228
+      },
+      "results/18_publication/supplementary/NB31/diagnostic.png": {
+        "sha256": "5693b53b925dbc573c9c8d2f5dedc7a5d91b3c939b60eb859a326d11f4acb189",
+        "bytes": 26398
+      },
+      "results/18_publication/supplementary/NB31/evidence.json": {
+        "sha256": "478d45ad65256aec75e573678e163b64ef73818f413e3607e4a942121f372012",
+        "bytes": 324
+      }
+    },
+    "stage": "historical",
+    "source": "results/13_validation/capture.csv",
+    "seconds": 11.180879700001242,
+    "completed": "2026-12-14T21:26:29.020224+00:00"
+  },
+  "32": {
+    "path": "notebooks/07_validation_and_uncertainty/32_feature_ablation_and_sensitivity.ipynb",
+    "sha256": "b2caa78c55c75d3be269bda2f4bcfc52873ae64d428a8f407c7ae6da66c5941a",
+    "fingerprint": "05c00738460e8eff991ce85921f49c5a9e8e0178ebc1fc06ea5a248da336b3a4",
+    "exports": {
+      "results/18_publication/supplementary/NB32/diagnostic.csv": {
+        "sha256": "1296c9a6b1feaf6f17c1320d65c12e9cf9a7f006bb3d05f5019f72c0676b13b4",
+        "bytes": 461
+      },
+      "results/18_publication/supplementary/NB32/diagnostic.png": {
+        "sha256": "4f26c44d08c864bfdc892f2eb120ffeaac64f05aebe2ead0c906db89a8dd6fe9",
+        "bytes": 46031
+      },
+      "results/18_publication/supplementary/NB32/evidence.json": {
+        "sha256": "0abc7b743a00b7bea82af26ba34dbe6204187f63584cb5abbbedef176de3c003",
+        "bytes": 337
+      }
+    },
+    "stage": "sensitivity",
+    "source": "results/14_sensitivity/ablation.csv",
+    "seconds": 11.364381700001104,
+    "completed": "2026-12-14T21:26:40.411117+00:00"
+  },
+  "33": {
+    "path": "notebooks/07_validation_and_uncertainty/33_monte_carlo_uncertainty_analysis.ipynb",
+    "sha256": "ac73696c5d04d62f3f17c1f129ee4d6c79ee6ae3fc210d57b202744f9447fff2",
+    "fingerprint": "ba7c1d61346ba6c9eedd582fd9554f4ec6c0d03c4ff964bcc27579a1d4e143a2",
+    "exports": {
+      "results/18_publication/supplementary/NB33/diagnostic.csv": {
+        "sha256": "4bc91359f1d671bb590a734e2e7708b83f4dcb4c3f7b3630a10b9ec0836f025d",
+        "bytes": 468
+      },
+      "results/18_publication/supplementary/NB33/diagnostic.png": {
+        "sha256": "7a54719d7e1ccfa7f04332c32f9d314ae233fdd4f8421d0becbeb6195fb2df70",
+        "bytes": 34356
+      },
+      "results/18_publication/supplementary/NB33/evidence.json": {
+        "sha256": "4098c157b90dd3530e13fa8ca52ce0bb987e1648629fb49b0dca134385a8dadf",
+        "bytes": 326
+      }
+    },
+    "stage": "monte_carlo",
+    "source": "results/15_uncertainty/convergence.csv",
+    "seconds": 13.390567499998724,
+    "completed": "2026-12-14T21:26:53.827341+00:00"
+  },
+  "34": {
+    "path": "notebooks/07_validation_and_uncertainty/34_robust_hotspot_consensus.ipynb",
+    "sha256": "b0ba1039b6f1d23c19d8ae9f41b0c0faad268e361e220358ec07b8cacdc6c111",
+    "fingerprint": "dc7bcf49ef2f50a0b6de6c94ef1012ec02c9191128856895fd4c15dbb7de2c61",
+    "exports": {
+      "results/18_publication/supplementary/NB34/diagnostic.csv": {
+        "sha256": "3b46cf4a3c84dd462a012aac45de5dc2fbd380da944a3d1db986ce0bf563e280",
+        "bytes": 130
+      },
+      "results/18_publication/supplementary/NB34/diagnostic.png": {
+        "sha256": "9805b35debc8f3da5f5122d3631c4bd561dea741ceddca8d18cf157d1dda6c94",
+        "bytes": 16356
+      },
+      "results/18_publication/supplementary/NB34/evidence.json": {
+        "sha256": "7b36ba5d791f8cd3a339431ec2c1c258f6cf0ced19f9dda9ce3c9c102c97d7c1",
+        "bytes": 336
+      }
+    },
+    "stage": "robust",
+    "source": "results/16_robust_hotspots/thresholds.csv",
+    "seconds": 12.877539400000387,
+    "completed": "2026-12-14T21:27:06.732298+00:00"
+  },
+  "35": {
+    "path": "notebooks/08_research_synthesis/35_administrative_and_watershed_assessment.ipynb",
+    "sha256": "7fcff4e68814323e86c98fe97e14c77c82eedbd40ea3a7641d3b0c410d6617d2",
+    "fingerprint": "408f213f4353da9a4da59787c6f4931627b5a0d0593c9b428ed35cde8d9394c3",
+    "exports": {
+      "results/18_publication/supplementary/NB35/diagnostic.csv": {
+        "sha256": "b80e18f32c66b478aebe9b666f10ce3009b3b7be135f4716ed26a32f3e765f0b",
+        "bytes": 423
+      },
+      "results/18_publication/supplementary/NB35/diagnostic.png": {
+        "sha256": "7bccab11b4e949209bf24f4857adbf60d31cfd67fe7af4c479969622eaaf5750",
+        "bytes": 36988
+      },
+      "results/18_publication/supplementary/NB35/evidence.json": {
+        "sha256": "48bf814741e9d38855e886496ef8c5ca0b5683c7a1708cd2d5702f1149be8716",
+        "bytes": 347
+      }
+    },
+    "stage": "districts",
+    "source": "results/17_administrative_assessment/district.csv",
+    "seconds": 12.328545000000304,
+    "completed": "2026-12-14T21:27:19.087405+00:00"
+  },
+  "36": {
+    "path": "notebooks/08_research_synthesis/36_research_synthesis_and_publication_outputs.ipynb",
+    "sha256": "d03c7809943a5ab50ed9756c312be287da8c56dfde08a4379250eab3d62dafbb",
+    "fingerprint": "0352dd34570d491e627bc2f0efe25bf75097f924a56321b8fde79ad852413101",
+    "exports": {
+      "results/18_publication/supplementary/NB36/diagnostic.csv": {
+        "sha256": "e297c6a844a0937cc4ee67453ee0be6cff9ac4fc6f4383c401fc415a4a742e4e",
+        "bytes": 222
+      },
+      "results/18_publication/supplementary/NB36/diagnostic.png": {
+        "sha256": "d66aa3ffc72df608427647442d2e633a24dc1b83c8bed898bea841e15385d048",
+        "bytes": 40057
+      },
+      "results/18_publication/supplementary/NB36/evidence.json": {
+        "sha256": "5615b856b8b2aae0b6440c5a19750d086455481667a2b3f54258ab7158357003",
+        "bytes": 329
+      }
+    },
+    "stage": "synthesis",
+    "source": "results/18_publication/captions.csv",
+    "seconds": 10.189235700003337,
+    "completed": "2026-12-15T00:36:19.764041+00:00"
+  }
+}

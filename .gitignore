@@ -1,53 +1,49 @@
+# Python environments, bytecode, and tool caches
 __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
 .coverage
 htmlcov/
 .venv/
 venv/
+env/
 .env
+.env.*
+!.env.example
 .ipynb_checkpoints/
-data/raw/*
-data/interim/*
-data/processed/*
-outputs/metrics/*
-outputs/figures/*
-outputs/maps/*
-outputs/audit/*
-!data/raw/.gitkeep
+
+# Local and source data: do not redistribute through the code repository.
+data/raw/**
+!data/raw/README.md
 !data/raw/RAW_DATASET_README.md
 !data/raw/DATASET_CITATION.md
-!data/interim/.gitkeep
-!data/processed/.gitkeep
-!outputs/metrics/.gitkeep
-!outputs/figures/.gitkeep
-!outputs/maps/.gitkeep
-!outputs/audit/.gitkeep
+data/interim/**
+data/derived/**
+data/processed/**
+!data/processed/README.md
+!data/processed/PREPROCESSING_README.md
+data/metadata/**
+
+# Generated notebooks, models, figures, maps, reports, and result tables
+notebooks/**/outputs/**
+models/**
+outputs/**
+results/**
+
+# Local logs, temporary downloads, and operating-system files
 *.log
 *.part
+*.tmp
+*.bak
 .DS_Store
 Thumbs.db
 
-# Generated model/results files stay local; keep empty handoff directories.
-models/**
-!models/**/
-!models/**/.gitkeep
-results/**
-!results/**/
-!results/**/.gitkeep
-outputs/figures/**
-!outputs/figures/**/
-!outputs/figures/**/.gitkeep
-outputs/maps/**
-!outputs/maps/**/
-!outputs/maps/**/.gitkeep
-outputs/tables/**
-!outputs/tables/**/
-!outputs/tables/**/.gitkeep
-outputs/metrics/**
-!outputs/metrics/**/
-!outputs/metrics/**/.gitkeep
-outputs/reports/**
-!outputs/reports/**/
-!outputs/reports/**/.gitkeep
+# Confidential review correspondence and derived response mappings
+reports/feature_study/REVIEWERS.csv
+reports/feature_study/POST_IMPLEMENTATION_100_LINES.pdf
+reports/preprocessing/REVIEWER_DATA_MAPPING.csv
+reports/preprocessing/phase_ii/REVIEWER_RESPONSE_MAPPING.csv
+reports/preprocessing/phase_ii/21_REVIEWER_RESPONSE_MAPPING.md

@@ -1,0 +1,43 @@
+name: Repository source integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install configuration parser
+        run: python -m pip install pyyaml
+      - name: Compile Python source
+        run: python -m compileall -q preprocessing_pipeline
+      - name: Parse configuration and notebook files
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import yaml
+
+          for path in sorted(Path("config").glob("*.yaml")):
+              with path.open(encoding="utf-8") as stream:
+                  yaml.safe_load(stream)
+          for path in sorted(Path("config").glob("*.json")):
+              json.loads(path.read_text(encoding="utf-8"))
+          for path in sorted(Path("notebooks").rglob("*.ipynb")):
+              notebook = json.loads(path.read_text(encoding="utf-8"))
+              if notebook.get("nbformat") != 4 or not isinstance(notebook.get("cells"), list):
+                  raise ValueError(f"Invalid notebook structure: {path}")
+          print("Configuration and notebook files parsed successfully.")
+          PY

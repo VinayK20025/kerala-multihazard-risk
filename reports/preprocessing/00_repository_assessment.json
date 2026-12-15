@@ -1,0 +1,101 @@
+{
+  "generated_utc": "2026-12-14T18:03:20.800695+00:00",
+  "repository_root": "D:\\Research\\kerala-mhcr-notebooks\\kerala-multihazard-risk",
+  "current_worktree_after_pipeline": {
+    "available": true,
+    "status_entries": 206,
+    "counts": {
+      "M": 6,
+      "D": 192,
+      "??": 8
+    }
+  },
+  "pre_implementation_worktree_snapshot": {
+    "modified": 4,
+    "deleted": 192,
+    "untracked": 2,
+    "note": "Observed at task start; no pre-existing deletions/modifications were restored or overwritten."
+  },
+  "current_directories": {
+    "scripts": false,
+    "src": false,
+    "docs": true,
+    "notebooks": true,
+    "tests": true,
+    "data/metadata": true,
+    "data/processed": true
+  },
+  "present_project_code_note": "The working tree had no scripts/ or src/ directory and only notebooks/README.md; deleted paths were left untouched.",
+  "runtime": {
+    "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "logical_processors": 16,
+    "memory_available_gib": "not reliably reported by the host API"
+  },
+  "package_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "geopandas": "1.2.1",
+    "rasterio": "1.5.2",
+    "rioxarray": "0.25.2",
+    "xarray": "2026.12.0",
+    "netCDF4": "1.7.5.1.post1",
+    "pyarrow": "26.0.1",
+    "pyogrio": "0.13.0",
+    "shapely": "2.2.0",
+    "PyMuPDF": "2.2",
+    "openpyxl": "3.1.5",
+    "pytest": "9.2.0",
+    "PyYAML": "6.0.4",
+    "dask": "not installed",
+    "zarr": "not installed",
+    "pydantic": "not installed"
+  },
+  "storage": {
+    "data_drive_free_gib_at_preflight": 69.7,
+    "raw_size_gib": 16.41,
+    "archive_uncompressed_gib_from_central_directories": 8.31,
+    "largest_archive_expansion_gib": 6.42,
+    "note": "Archives were inspected in place; no general archive extraction was performed."
+  },
+  "existing_boundary_candidates": [
+    "data/processed/base_layers/kerala_state_boundary.gpkg",
+    "data/processed/base_layers/kerala_district_boundaries.gpkg",
+    "data/raw/boundaries/geoBoundaries_IND_ADM1.geojson",
+    "data/raw/boundaries/geoBoundaries_IND_ADM2.geojson"
+  ],
+  "existing_processed_products": [
+    "data\\processed\\reference\\administrative_boundaries.gpkg",
+    "data\\processed\\reference\\administrative_crosswalk.csv",
+    "data\\processed\\reference\\analysis_grid_250m.tif",
+    "data\\processed\\reference\\grid_definition_250m.json",
+    "data\\processed\\reference\\grid_index_250m.csv",
+    "data\\processed\\reference\\grid_index_250m.parquet",
+    "data\\processed\\reference\\kerala_boundary.gpkg",
+    "data\\processed\\reference\\kerala_land_mask_250m.tif"
+  ],
+  "previous_raster_manifest": "outputs/audit/raster_processing_manifest.json references raster products that were absent at preflight; it was not treated as proof of output existence.",
+  "reusable_components": [
+    "current project boundary GeoPackages",
+    "external_sources.csv",
+    "raw dataset/citation guides",
+    "existing audit reports as unverified evidence"
+  ],
+  "potential_blockers": [
+    "missing prior scripts/notebooks in worktree",
+    "unresolved provenance for many sources",
+    "partial source coverage",
+    "lack of independent impacts/loss data"
+  ],
+  "execution_order": [
+    "inventory and hashes",
+    "archive inspection",
+    "format QC",
+    "boundary/grid",
+    "candidate products",
+    "hazard/temporal/leakage registers",
+    "validation",
+    "reporting"
+  ],
+  "dependency_policy": "Use installed packages; no packages were installed by the pipeline."
+}

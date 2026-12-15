@@ -1,0 +1,54 @@
+id,title,nb,scope
+M01,Dataset provenance auditing,NB01,implemented in linked notebook
+M02,Spatial harmonisation,NB02,implemented in linked notebook
+M03,Temporal harmonisation,NB03,implemented in linked notebook
+M04,Validated spatial imputation,NB04,diagnostic trials only
+M05,Terrain derivatives,NB05,implemented in linked notebook
+M06,Hydrological modelling,NB06,"truncated hydrology, no validated HAND"
+M07,ETCCDI indices,NB07,implemented in linked notebook
+M08,SPI and SPEI,NB08,published SPEI only
+M09,Spectral indices,NB09,withheld without verified optical bands
+M10,Pedotransfer functions,NB10,withheld pending local validity
+M11,DSAS-compatible analysis,NB11,"paired HTL transects, NSM, SCE and date-constrained endpoint rates only"
+M12,Storm-track analysis,NB12,implemented in linked notebook
+M13,Feature integration,NB13,implemented in linked notebook
+M14,PCA and correlation clustering,NB14,implemented in linked notebook
+M15,Fuzzy membership,NB15,implemented in linked notebook
+M16,Equal weighting,NB16,implemented in linked notebook
+M17,Shannon entropy,NB16,implemented in linked notebook
+M18,CRITIC,NB16,implemented in linked notebook
+M19,AHP,NB16,no expert judgments
+M20,Weighted Linear Combination,NB17–22,implemented in linked notebook
+M21,Fuzzy overlay,NB17–22,implemented in linked notebook
+M22,TOPSIS,NB17–22,implemented in linked notebook
+M23,Ordered Weighted Averaging,NB23,implemented in linked notebook
+M24,Hazard richness,NB24,implemented in linked notebook
+M25,Shannon diversity,NB24,implemented in linked notebook
+M26,Jaccard similarity,NB24,implemented in linked notebook
+M27,Lift analysis,NB24,implemented in linked notebook
+M28,K-means,NB25,implemented in linked notebook
+M29,Gaussian mixture models,NB25,"optional GMM deferred, use seed stability and k search"
+M30,Global Moran's I,NB26,implemented in linked notebook
+M31,Local Moran's I,NB26,implemented in linked notebook
+M32,Getis-Ord Gi\*,NB26,implemented in linked notebook
+M33,Connected components,NB27,implemented in linked notebook
+M34,Exposure intersection,NB28,implemented in linked notebook
+M35,Vulnerability MCDA,NB29,withheld without validated construct
+M36,Bivariate prioritisation,NB30,implemented in linked notebook
+M37,Event concentration ratio,NB31,descriptive presence checks
+M38,Spatial block bootstrap,NB31,conditional on mapped evidence
+M39,Feature ablation,NB32,implemented in linked notebook
+M40,Monte Carlo simulation,NB33,implemented in linked notebook
+M41,Multi-method consensus,NB34,implemented in linked notebook
+M42,Zonal statistics,NB35,implemented in linked notebook
+M43,Reproducible scientific synthesis,NB36,implemented in linked notebook
+H01,Environmental features exhibit substantial redundancy that affects susceptibility weighting.,"NB14, NB16",E02
+H02,Alternative normalisation and membership functions produce different susceptibility distributions.,"NB15, NB32",E04 and E05
+H03,Objective weighting methods produce different hotspot configurations from equal weighting.,NB16–22,E06
+H04,Process-group weighting reduces the influence of redundant environmental indicators.,"NB14, NB16, NB32",E02 and E18
+H05,Multi-hazard susceptibility exhibits spatially coherent clustering.,"NB23, NB26",E13
+H06,High multi-hazard susceptibility does not necessarily coincide with high population exposure.,"NB23, NB28, NB30",E15 and E16
+H07,Hazard aggregation methods influence hotspot extent and administrative rankings.,"NB23, NB32, NB35",E09 and E22
+H08,Recorded historical observations concentrate disproportionately in high-susceptibility areas.,NB31,E17
+H09,A subset of hotspot locations remains stable across plausible methodological configurations.,"NB33, NB34",E20 and E21
+H10,Coastal domain definitions materially affect statewide multi-hazard comparisons.,"NB19, NB20, NB23, NB32",NB19 and coast.csv

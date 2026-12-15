@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite this repository and the associated publication when available."
-title: "Kerala Multi-Hazard Risk and Fusion Modelling"
+title: "Kerala Evidence-Aware Multi-Hazard Screening Study"
 type: software
 authors:
   - family-names: "K"
     given-names: "Vinay"
 version: 0.1.0
-date-released: 2026-12-09
+date-released: 2026-12-15
 repository-code: "https://github.com/VinayK20025/kerala-multihazard-risk"
-abstract: "Research codebase for spatial multi-hazard modelling, ensemble fusion, validation, and risk assessment in Kerala, India."
+abstract: "Research software and documentation for evidence-aware multi-hazard screening in Kerala, India. The study combines environmental indicators on a common reporting grid while preserving source support and documenting label provenance, spatial validation, external event evidence, coverage, and uncertainty. Outputs are relative screening products rather than calibrated event probabilities, expected losses, or causal cascade estimates. Raw and derived datasets remain subject to their own provider licenses and are not included in this source repository."
 license: MIT

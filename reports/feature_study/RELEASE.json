@@ -1,0 +1,79 @@
+{
+  "run": "kerala-study-20261214T205459Z",
+  "status": "partial_with_documented_scientific_gaps",
+  "raw_before": 524,
+  "raw_after": 524,
+  "historical": 128,
+  "shoreline": {
+    "source": "data/raw/Shoreline_Change_Atlas_Vol-III.pdf",
+    "sha256": "dce8bbda814afe8a570aa7b42cb80e04b27a87a37e88a5c51f9e58ad26b89df3",
+    "role": "local historical diagnostic only",
+    "sheets": 55,
+    "referenced": 34,
+    "paired": 22,
+    "represented": 22,
+    "candidates": 4449,
+    "transects": 758,
+    "date_resolved": 491,
+    "date_bounded": 213,
+    "no_match": 54,
+    "median_offset_m": 24.708145327982294,
+    "beyond": 122,
+    "linked": 259,
+    "cells": 245,
+    "domain_cells": 209,
+    "retreat": 50,
+    "advance": 72
+  },
+  "source_counts": {
+    "reused_prior_data_products": 11,
+    "prior_checked": 113,
+    "source_files_with_links": 120,
+    "groups_with_links": 75,
+    "directly_processed_groups": 59,
+    "registered_before": 47,
+    "retained_prior_columns": 42,
+    "new_registered": 108,
+    "contextual_water_variables": 6
+  },
+  "finished": "2026-12-15T00:43:20.290877+00:00",
+  "stage_seconds": 1153.85,
+  "timing": "Latest successful execution of each stage. Notebook time separate. Earlier retries in run journal.",
+  "peak_process_bytes": 3366645760,
+  "technical": {
+    "cell_tables": 125,
+    "rasters": 34,
+    "stage_files": 469
+  },
+  "scientific": {
+    "registered": 150,
+    "scored": 19,
+    "cells": 620877,
+    "common": 498448,
+    "coastal": 4344,
+    "persistent": 4647,
+    "km2": 290.2105665822951,
+    "people": 111657.38,
+    "scenarios": 1000
+  },
+  "notebooks": {
+    "notebooks": 36,
+    "executed_code_cells": 216,
+    "seconds": 468.1710447999976
+  },
+  "qa": {
+    "passed": 32,
+    "failed": 0,
+    "warning": 2,
+    "deferred": 3
+  },
+  "tests": "22 passed in 15.28s",
+  "prior_failures_recovered": 3,
+  "figures": 22,
+  "experiments": 22,
+  "blockers_reviewed": 15,
+  "independent_evaluations": 0,
+  "input_sha256": "data/metadata/phase_iii/MASTER_DATASET_INVENTORY.csv",
+  "omitted": "The manifest and checksum ledger exclude themselves. Byte totals exclude the release summary as well.",
+  "bytes": 3150612154
+}

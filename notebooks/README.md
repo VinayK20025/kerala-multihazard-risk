@@ -1,32 +1,44 @@
-﻿# Research notebooks
+# Research notebooks
 
-Run the six stages in order, preferably with a fresh kernel for each. Every notebook discovers the project root instead of assuming where Jupyter starts. Stages exchange saved files under data/interim/, results/ and outputs/.
+The repository contains 36 executable notebooks arranged into eight study stages. The machine-readable catalogue is [config/research_catalogue.json](../config/research_catalogue.json), and the recorded execution list is [reports/feature_study/notebooks.json](../reports/feature_study/notebooks.json). The notebooks implement the current feature-screening study; older ten-notebook HE-TFME and cascade-planning notebooks were removed from the active workflow.
 
-1. 01_data_preparation_and_exploratory_analysis.ipynb - inventory and summarize available source layers.
-2. 02_geospatial_preprocessing_and_feature_engineering.ipynb - prepare the analysis grid and predictor features.
-3. 03_individual_hazard_modelling.ipynb - run clearly labelled exploratory pseudo-absence susceptibility analyses; these are not independently validated models.
-4. 04_multi_hazard_spatial_fusion_and_interaction.ipynb - check validated prediction inputs.
-5. 05_exposure_and_vulnerability_modelling.ipynb - summarize population, infrastructure and land-cover exposure.
-6. 06_integrated_multi_hazard_risk_modelling.ipynb - check hazard, exposure and vulnerability handoffs.
+## Notebook groups
 
-## Kerala LULC handoff
+| Stage | Directory | Contents |
+| --- | --- | --- |
+| 01 | [Data audit](01_data_audit/) | Repository and source inventory, reference grid, support audit, missingness |
+| 02 | [Feature engineering](02_feature_engineering/) | Terrain, hydrology, rainfall, atmosphere, drought, land cover, soil, coast, storms |
+| 03 | [Methodological foundations](03_methodological_foundations/) | Feature store and domains, membership transformations, redundancy, weighting |
+| 04 | [Individual hazards](04_individual_hazards/) | Flood, landslide, coastal inundation, coastal erosion readiness, drought, wildfire |
+| 05 | [Multi-hazard](05_multi_hazard/) | Aggregation, overlap, typology, spatial structure, persistent patches |
+| 06 | [Exposure and risk](06_exposure_and_risk/) | Exposure, vulnerability readiness, potential priority screening |
+| 07 | [Validation and uncertainty](07_validation_and_uncertainty/) | Historical evidence, ablation, Monte Carlo scenarios, robust hotspots |
+| 08 | [Research synthesis](08_research_synthesis/) | Administrative summaries and publication outputs |
 
-The 10 m class mosaic is `data/processed/landcover_layers/landcover_esa_2021_kerala_partial.tif`. It combines the available N06E075, N09E075 and N12E075 ESA WorldCover 2021 v200 map tiles, preserves the native EPSG:4326 grid and class codes, and leaves uncovered cells as NoData. Current coverage is 99.3% by in-state pixel count and 98.9% by geodesic pixel area; the remaining western gap is outside the supplied tiles.
+## Run order
 
-Notebook 02 reads this raster and writes the 250 m `landcover_class` feature. Notebook 05 uses that feature for class-by-zone exposure summaries. After adding or replacing WorldCover tiles, rerun Notebook 02 before Notebook 05 so the downstream feature and exposure tables are refreshed. The matching `InputQuality` files are ancillary observation layers and are not merged into class values.
+Run the data pipeline from the repository root before executing notebooks. A full workflow requires the local raw inputs, checksum inventory, frozen grid, and earlier products described in the [reproduction guide](../reports/feature_study/REPRODUCE.md). The hosted GitHub workflow checks notebook file structure but does not execute notebooks.
 
-## Model input preparation
+    python -m preprocessing_pipeline.cli --config config/phase_iii_preprocessing.yaml --stage all --resume
+    python -m preprocessing_pipeline.cli --config config/phase_iii_preprocessing.yaml --stage research --resume
+    python -m preprocessing_pipeline.research.notebooks
 
-After Notebook 02 and the source-specific preprocessing steps, run `python scripts/preprocessing/prepare_notebook_datasets.py --verbose`. The output handoff is `data/interim/notebook_datasets/dataset_readiness.json`; native-resolution annual rasters are under `data/processed/annual_layers/`; IMD daily rainfall is in `data/processed/rainfall_layers/imd_daily_rainfall_2020_2025_kerala.parquet`; the Dynamic World 250 m class and nine-band probability rasters are under `data/processed/landcover_layers/`; and the 250 m fold, positive candidate and predictor matrix tables are under `data/processed/model_inputs/`. The original probability mosaic also stays in `data/interim/notebook_datasets/`. Use `--include-dynamic-world-probabilities` to rebuild the probability raster. Dynamic World class coverage is 43.3% and probability coverage is 37.6% of in-state 250 m cells.
+The driver runs notebooks in numeric order in separate Python kernels and reuses an existing execution only when the relevant input and output signatures still match. To select a range, use --start 17 --end 22. Run the release audit after notebook generation:
 
-Notebook 3 must build hazard-specific predictor sets and verified sampling from these sources. The predictor matrix stacks current aligned feature rasters, the Dynamic World class and its nine probability bands; it also includes `flood_positive_candidate` and `landslide_positive_candidate`, where `1` means mapped positive candidate and null means unknown. The spatial fold table groups cells by fixed 20 km block. It contains no negative labels, and unrecorded cells remain unknown. Annual predictors from different years or native resolutions should not be combined until event-time alignment and any resampling are justified. Preparation does not fit a production model or report independent validation.
+    python -m preprocessing_pipeline.research.release
 
-The project-local environment is .venv. In PowerShell, activate it with:
+## Inputs and outputs
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-jupyter lab
-```
+Notebooks consume generated products under data/processed/, data/derived/, data/interim/, and data/metadata/. Their outputs are saved under results/ and local report directories. These are not shipped with the source repository. Use the local run manifests and checksums produced by the pipeline to identify stale or mismatched outputs.
 
-The registered notebook kernel is Python (Kerala Multi-Hazard). Install or refresh dependencies with python -m pip install -r requirements.txt. Notebook 1 scans readable metadata across source and processed data and may take time on large geospatial datasets. Large data and generated model/output files remain outside Git. Notebooks do not invent observations, metrics, predictions or risk scores when inputs are missing.
+## Scientific safeguards
 
+- Unknown event status is not absence; the workflow does not create artificial negative labels.
+- The 250 m grid is a reporting scaffold and does not increase native source resolution.
+- Historical enrichment and event concentration are descriptive associations, not causal evidence.
+- Feature weights are not causal importance estimates.
+- Spatial overlap is not proof of a physical cascade.
+- Coastal erosion remains outside the scored pathways because the evidence is incomplete.
+- Relative screening indices are not calibrated occurrence probabilities or expected losses.
+
+See the [methods](../reports/feature_study/METHODS.md) and [final report](../reports/feature_study/FINAL_RESEARCH_REPORT.md) for the detailed interpretation limits.

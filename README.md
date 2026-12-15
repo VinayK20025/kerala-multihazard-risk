@@ -1,73 +1,66 @@
-# Kerala Multi-Hazard Risk and Fusion Modelling
+# Kerala multi-hazard screening study
 
-A reproducible research codebase for multi-hazard susceptibility, event validation, ensemble fusion, spatial co-occurrence, cascade sensitivity, and risk assessment in Kerala, India.
+This repository contains the code, configurations, notebooks, and research documentation for an evidence-aware, indicator-based multi-hazard screening study in Kerala, India. The current assessment uses a common 250 m reporting grid while retaining the source resolution and time support of each input.
 
-> Research scaffold: these files do not assert model results, hazard labels, ensemble weights, cascade relationships, or validated risk estimates. Confirm all methods against verified data and implementation.
+The study screens inland flood, landslide, potential coastal inundation, drought, and wildfire. Coastal erosion is withheld because the available shoreline evidence is incomplete. Outputs are relative screening indices and spatial summaries. They are not calibrated event probabilities, expected losses, or causal estimates of hazard interaction or cascading impacts. See the [final research report](reports/feature_study/FINAL_RESEARCH_REPORT.md) and [methods and evidence boundaries](reports/feature_study/METHODS.md).
 
-## Candidate Hazards
-Flood, landslide, drought, coastal erosion, cyclone, and wildfire. Confirm final operational definitions and periods against the authoritative methods before training.
+## Start here
 
-## Structure
-- `config/`: study area and model settings.
-- `data/`: raw, intermediate, processed data and provenance register. Large/restricted data are excluded from Git.
-- `notebooks/`: staged analysis workflows.
-- `src/`: reusable modules for ingestion, preprocessing, hazard models, fusion, validation, cascade and risk.
-- `tests/`: tests.
-- `outputs/`: generated metrics, figures, maps and audits.
-- `docs/`: methodology and reproducibility protocols.
+- [Reproduction guide](reports/feature_study/REPRODUCE.md): environment, input data requirements, run order, and release verification.
+- [Data acquisition and licensing](docs/DATA_ACCESS.md): how to prepare local inputs without distributing restricted data.
+- [Notebook guide](notebooks/README.md): the current 36-notebook collection and its execution order.
+- [Documentation index](docs/README.md): current study docs and archived preparation reports.
+- [Final report](reports/feature_study/FINAL_RESEARCH_REPORT.md), [experiment register](reports/feature_study/EXPERIMENTS.md), and [shoreline evidence](reports/feature_study/SHORELINE_EVIDENCE.md).
+- [Source register](data/external_sources.csv) and [citation guidance](data/raw/DATASET_CITATION.md).
 
-## Setup
-Python 3.10+ recommended.
+## Repository contents
 
-```bash
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\\Scripts\\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-python -m pytest
-```
+- config: study definitions, run settings, and the 36-notebook catalogue.
+- preprocessing_pipeline: inventory, preprocessing, study, notebook, and release code.
+- notebooks: executable research notebooks, grouped by study stage.
+- reports/feature_study: current study findings, methods, experiments, and reproduction instructions.
+- reports/preprocessing: phase-specific evidence and data-readiness snapshots.
+- data: source register and local data folders; raw, intermediate, processed, derived, and metadata products are excluded from Git.
+- outputs and results: generated products; excluded from Git by default.
 
-## Data policy
-Record provider, product/version, dates, native resolution, CRS, licence, download date, checksum and processing. Do not commit raw or restricted NRSC/GSI/NCCR products without confirming redistribution rights. See the [raw dataset guide](data/raw/RAW_DATASET_README.md), [dataset citation register](data/raw/DATASET_CITATION.md), and [source register](docs/data_sources.md) for the input inventory, citation requirements, provenance and known caveats.
+## Data availability and limits
 
-## Geospatial preprocessing
-Run the staged, configuration-driven input workflow from the repository root in PowerShell. It inventories sources first, then prepares boundaries, rasters, HWSD2 soils, OSM layers and PDF-derived event references:
+A clean GitHub checkout does not contain the source datasets or generated feature tables. The current release used 524 local raw files, 417 logical source groups, and earlier grid and Phase II products. Those files are excluded because they are large, have different source licenses, or are not approved for redistribution. The tracked [external source register](data/external_sources.csv) is a provider and access starting point, not a complete frozen download manifest or a guarantee that every source is publicly downloadable.
 
-```powershell
-python scripts/inventory/generate_dataset_inventory.py
-python scripts/inventory/check_dem_tile_overlaps.py
-python scripts/preprocessing/prepare_boundaries.py
-python scripts/preprocessing/run_raster_processing.py --products dem,worldcover,population,rainfall,drought --overwrite
-python scripts/preprocessing/process_soil.py --overwrite
-python scripts/preprocessing/process_osm.py --overwrite
-python scripts/preprocessing/process_building_coverage.py --overwrite
-python scripts/pdf_extraction/process_event_maps.py
-python scripts/preprocessing/derive_flood_exposure.py
-python scripts/preprocessing/prepare_notebook_datasets.py --verbose
-python scripts/visualization/create_preprocessing_maps.py
-python scripts/validation/validate_preprocessing_outputs.py
-```
+The full feature-study workflow also verifies the file-level checksum inventory at data/metadata/MASTER_FILE_INVENTORY.csv and uses prior grid and Phase II outputs. These artifacts are not included in this source-only distribution. Therefore, the code and workflow are inspectable from GitHub, but the reported release cannot be regenerated from a fresh clone alone. See [data access](docs/DATA_ACCESS.md) for what is required before attempting a full run. Do not treat missing or unobserved data as hazard absence.
 
-The final preparation step preserves annual climate/fire layers at source resolution, exports IMD daily rainfall, aggregates Dynamic World classes and probabilities to the common 250 m grid, and writes an all-cell predictor matrix with spatial folds and positive-only map-derived candidate labels. The nine source probability bands also remain available in the interim virtual mosaic. The dominant-class raster covers 43.3% and the probability raster 37.6% of in-state grid cells; the remainder is NoData. See [the processing workflow](docs/processing_workflow.md), [source register](docs/data_sources.md), and generated audit reports in `outputs/audit/`. Do not use candidates as validated labels or unrecorded cells as hazard-free labels; this workflow prepares data and handoffs but does not fit a production model. Terrain derivatives are present from Notebook 02 but remain provisional because DEM source identity and vertical units are unverified.
+The 250 m grid is a reporting and alignment framework, not the native resolution of every input. Historical event checks are descriptive and do not supply fabricated negative examples. Spatial overlap is not evidence of triggering or a causal cascade.
 
-See the [detailed existing-dataset assessment](docs/existing_dataset_assessment.md) for the source inventory, processed layers, coverage and missingness, event evidence, and modeling-readiness review.
+## Quick start
 
-## Scientific safeguards
-1. Separate event inventories from predictors.
-2. Document positive labels and negative-sampling rules per hazard.
-3. Audit target-derived predictors and event overlap.
-4. Use geographically separated folds and report fold-level and pooled out-of-fold metrics.
-5. Distinguish model scores from calibrated probabilities.
-6. Compare fusion against base learners on identical folds.
-7. Treat spatial co-occurrence as association, not proof of triggering.
-8. Test sensitivity to hazard overlap, weights and vulnerability/cascade parameters.
-9. Report failed fits and missing predictions; do not silently impute them.
+Use Python 3.13, matching the documented release environment. From the repository root:
 
-See `docs/validation_protocol.md` and `docs/reproducibility.md` before production analysis.
+    python -m venv .venv
 
+Windows PowerShell activation:
 
-## Six-stage research notebooks
+    .venv\Scripts\Activate.ps1
 
-Run the ordered notebooks documented in notebooks/README.md. They exchange saved artifacts under data/interim/, results/ and outputs/, allowing stages to run in fresh kernels. Current event and vulnerability evidence does not support validated training or calibrated risk estimates. Notebook 03 includes explicitly exploratory pseudo-absence models; their scores are agreement with map-derived candidates, not independent validation or probability of occurrence.
+macOS or Linux activation:
 
-Notebook 1 discovers the project root and uses the existing clipped DEM under data/processed/terrain_layers/. It does not require data/raw/srtm/; DEM source identity and vertical units remain unverified.
+    source .venv/bin/activate
+
+Install the project dependencies:
+
+    python -m pip install --upgrade pip
+    python -m pip install -r requirements.txt
+
+Inspect the current Phase III dependency plans without opening local datasets:
+
+    python -m preprocessing_pipeline.cli --config config/phase_iii_preprocessing.yaml --stage all --dry-run
+    python -m preprocessing_pipeline.cli --config config/phase_iii_preprocessing.yaml --stage research --dry-run
+
+A full run is only appropriate after installing the matching raw files, file inventory, frozen grid, and Phase II products described in the [reproduction guide](reports/feature_study/REPRODUCE.md). Package installation alone is not sufficient. The original host used Windows and the Microsoft Access Database Engine for one read-only HWSD extraction; a compatible database driver may be needed when rebuilding that input on other systems.
+
+## GitHub workflow
+
+The GitHub Actions source-integrity workflow checks Python syntax and parses configuration and notebook files. It does not download data, execute notebooks, run the scientific pipeline, or validate the reported results. Follow [CONTRIBUTING.md](CONTRIBUTING.md) to prepare a clean commit. Keep raw and generated data out of commits, check the file list before pushing, and push only the intended branch.
+
+## License and attribution
+
+The repository code is released under the [MIT License](LICENSE). That license does not grant rights to source datasets, maps, imagery, or generated derivatives. Follow the provider-specific terms and attribution requirements recorded in [data/external_sources.csv](data/external_sources.csv) and [data/raw/DATASET_CITATION.md](data/raw/DATASET_CITATION.md). Cite the software using [CITATION.cff](CITATION.cff).

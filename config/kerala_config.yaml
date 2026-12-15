@@ -4,7 +4,7 @@ project:
   state: "Kerala"
   analysis_crs: "EPSG:32643" # WGS 84 / UTM zone 43N, metres; verify per source before area/distance work.
   area_crs: "EPSG:6933" # Equal-area CRS for area-weighted statistics.
-  target_grid_resolution_m: 5000 # Model grid only; native source layers remain at native resolution.
+  target_grid_resolution_m: 250 # Single project analysis grid; retain source-native products and record effective support.
   output_root: "outputs"
 study_area:
   state_boundary_file: "data/processed/base_layers/kerala_state_boundary.gpkg"

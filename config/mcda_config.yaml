@@ -1,0 +1,188 @@
+schema_version: 1
+framework: "STaR-GeoFusion with spatial multi-criteria decision analysis"
+decision_objective: >-
+  Rank supported spatial alternatives for relative disaster-management decision
+  support. Scores are conditional priorities, not hazard probabilities or calibrated risk.
+
+spatial_unit:
+  primary_id: spatial_block_id
+  source: data/processed/model_inputs/kerala_spatial_folds_250m.parquet
+  nominal_block_size_m: 25000
+  input_grid_crs: EPSG:32643
+  input_grid_nominal_resolution_m: 250
+  reporting_unit: district_id
+  reporting_method: cell-count-weighted block summary; report coverage and do not imply sub-grid accuracy
+  rationale: >-
+    Reuses the spatial blocks already used for NB03 validation and NB06 sensitivity.
+    Sparse event-candidate evidence does not support a statewide 250 m decision ranking.
+
+profiles:
+  primary_sgf_candidate_score:
+    criteria:
+      - flood_hazard_component
+      - landslide_hazard_component
+      - population_exposure
+      - built_asset_exposure
+    hazard_source_precedence:
+      - results/hazard_evidence/candidate_model_scores/{hazard}_candidate_scores_250m.parquet
+      - data/processed/model_inputs/event_candidate_cells_250m.parquet
+    interpretation: >-
+      statewide candidate score surfaces are preferred when explicitly exported. These
+      scores remain conditional on map-derived candidate labels and sampled background;
+      they are not calibrated occurrence probabilities.
+  mapped_candidate_fallback:
+    criteria:
+      - flood_hazard_component
+      - landslide_hazard_component
+      - population_exposure
+      - built_asset_exposure
+    evidence_rule: require observed mapped-positive candidate cells for both hazards
+    missing_policy: complete-case among blocks with positive candidate evidence for both hazards; never fill unknown with zero
+    interpretation: >-
+      Rank only blocks represented in both candidate inventories. This is a restricted
+      mapped-candidate evidence screen, not a statewide hazard or risk ranking.
+
+weights:
+  primary_method: AHP
+  pairwise_matrix:
+    criterion_order:
+      - flood_hazard_component
+      - landslide_hazard_component
+      - population_exposure
+      - built_asset_exposure
+    values:
+      - [1, 1, 1, 1]
+      - [1, 1, 1, 1]
+      - [1, 1, 1, 1]
+      - [1, 1, 1, 1]
+    provenance: neutral equal-judgement reference; no stakeholder or expert elicitation is recorded
+    decision_use: sensitivity baseline only; obtain and document expert judgements before policy use
+  alternatives:
+    - equal
+    - entropy
+    - CRITIC
+  random_seed: 42
+  monte_carlo_scenarios: 500
+  dirichlet_concentration: 80
+
+normalisation:
+  primary_topsis: vector
+  weighting_diagnostics: direction-oriented min-max
+  criterion_transforms:
+    population_exposure: log1p on block population total to reduce skew; retain and export untransformed count
+  missing_values: complete-case; retain an exclusion audit; no automatic zero fill or imputation
+  priority_classes: relative quintiles, rank-based with ties retained
+
+alternative_methods:
+  vikor:
+    enabled: true
+    compromise_v: 0.5
+    status: exploratory comparison
+  promethee_ii:
+    enabled: true
+    preference_function: linear on direction-oriented min-max scale
+    indifference_threshold_q: 0
+    preference_threshold_p: 1
+    max_alternatives: 1000
+    status: exploratory comparison; thresholds are method settings, not expert judgements
+  fuzzy_ahp:
+    enabled: false
+    reason: no elicited triangular fuzzy pairwise judgements are available
+  electre_iii:
+    enabled: false
+    reason: criterion-specific indifference, preference and veto thresholds are not justified
+
+criteria:
+  - id: flood_hazard_component
+    name: Flood hazard-related component
+    dimension: hazard_severity
+    source: NB03 statewide score parquet when available; otherwise event_candidate_cells_250m.parquet
+    source_paths:
+      - results/hazard_evidence/candidate_model_scores/flood_candidate_scores_250m.parquet
+      - data/processed/model_inputs/event_candidate_cells_250m.parquet
+    units: conditional candidate score or mapped-positive cells per block cell
+    temporal_reference: event candidates are event-year/date-tagged where available; score uses candidate training design
+    direction: benefit
+    status: conditional
+    missing_policy: keep missing; fallback ranking only for blocks represented by flood candidates
+    justification: flood candidate evidence is present; absent candidate records are unknown, not confirmed non-events
+  - id: landslide_hazard_component
+    name: Landslide hazard-related component
+    dimension: hazard_severity
+    source: NB03 statewide score parquet when available; otherwise event_candidate_cells_250m.parquet
+    source_paths:
+      - results/hazard_evidence/candidate_model_scores/landslide_candidate_scores_250m.parquet
+      - data/processed/model_inputs/event_candidate_cells_250m.parquet
+    units: conditional candidate score or mapped-positive cells per block cell
+    temporal_reference: event candidates are event-year/date-tagged where available; score uses candidate training design
+    direction: benefit
+    status: conditional
+    missing_policy: keep missing; fallback ranking only for blocks represented by landslide candidates
+    justification: landslide candidate evidence is sparse and approximate; absent candidate records are unknown
+  - id: population_exposure
+    name: Gridded population exposure proxy
+    dimension: population_exposure
+    source: data/processed/model_inputs/kerala_predictor_matrix_250m.parquet:population_2024
+    source_paths:
+      - data/processed/model_inputs/kerala_predictor_matrix_250m.parquet
+    units: source population count per cell, summed within block
+    temporal_reference: 2024 modelled population layer
+    direction: benefit
+    status: proxy
+    missing_policy: sum observed values with min_count=1 and report missing-cell coverage
+    justification: population exposure is relevant to preparedness, but is not a vulnerability measure or observed loss
+  - id: built_asset_exposure
+    name: Mapped building-cover exposure proxy
+    dimension: infrastructure_exposure
+    source: data/processed/model_inputs/kerala_predictor_matrix_250m.parquet:building_cover_pct
+    source_paths:
+      - data/processed/model_inputs/kerala_predictor_matrix_250m.parquet
+    units: percent cover, mean across observed grid cells
+    temporal_reference: mapped contemporary built cover; not an event-time building inventory
+    direction: benefit
+    status: proxy
+    missing_policy: mean observed values and report missing-cell coverage
+    justification: building cover approximates built-asset presence but does not measure occupancy, condition, fragility or replacement value
+  - id: healthcare_travel_time
+    name: Healthcare travel-time accessibility proxy
+    dimension: accessibility
+    source: data/raw/gee_review_revisions/map_healthcare_accessibility_2019/motorized_minutes.tif
+    source_paths:
+      - data/raw/gee_review_revisions/map_healthcare_accessibility_2019/motorized_minutes.tif
+    units: minutes at nominal approximately 1 km support
+    temporal_reference: 2019
+    direction: benefit
+    status: provisional_not_active
+    missing_policy: verify sentinel nodata and spatial alignment before aggregation; preserve unavailable cells
+    justification: poor access can increase response priority, but this raster's nodata metadata and full provenance require review
+  - id: road_network_density
+    name: Current road-density proxy
+    dimension: accessibility
+    source: data/processed/model_inputs/kerala_predictor_matrix_250m.parquet:road_density
+    source_paths:
+      - data/processed/model_inputs/kerala_predictor_matrix_250m.parquet
+    units: source road-density units
+    temporal_reference: current mapped OSM network; not event-time accessibility
+    direction: cost
+    status: sensitivity_only
+    missing_policy: preserve missingness and assess conceptual redundancy with built cover/accessibility
+    justification: road density is not response capacity or network travel time and may duplicate accessibility information
+
+outputs:
+  root: outputs/decision_support
+  tables: outputs/decision_support/tables
+  figures: outputs/decision_support/figures
+  maps: outputs/decision_support/maps
+  metrics: outputs/decision_support/metrics
+  reports: outputs/decision_support/reports
+  scenarios: outputs/decision_support/scenarios
+  registry: outputs/decision_support/registry
+  validation: outputs/validation_robustness/decision_model
+  synthesis: outputs/research_synthesis/decision_support
+
+evidence_limits:
+  - AHP reference weights are not expert elicitation and are not policy weights.
+  - Candidate-only labels and sampled background do not establish independent event validation.
+  - No complete socioeconomic vulnerability index, facility capacity data, or loss target is currently established.
+  - TOPSIS and alternative method scores are relative rankings under specified criteria and assumptions.
+  - Spatial blocks and a 250 m storage grid do not imply 250 m effective source accuracy.
