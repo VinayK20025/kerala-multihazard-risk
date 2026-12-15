@@ -1,5 +1,6 @@
 # Kerala Multi Hazard 
 Paper - Are Hazards Really Cascading, or Are We Just Counting Them?
+
 This repository contains the code, configurations, notebooks, and research documentation for an evidence-aware, indicator-based multi-hazard screening study in Kerala, India. The current assessment uses a common 250 m reporting grid while retaining the source resolution and time support of each input.
 
 The study screens inland flood, landslide, potential coastal inundation, drought, and wildfire. Coastal erosion is withheld because the available shoreline evidence is incomplete. Outputs are relative screening indices and spatial summaries. They are not calibrated event probabilities, expected losses, or causal estimates of hazard interaction or cascading impacts. See the [final research report](reports/feature_study/FINAL_RESEARCH_REPORT.md) and [methods and evidence boundaries](reports/feature_study/METHODS.md).
